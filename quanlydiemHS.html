@@ -1,0 +1,854 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý điểm học sinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface: rgba(255, 255, 255, 0.9);
+      --ink: #191c1e;
+      --muted: #5f6472;
+      --line: #d9deea;
+      --primary: #003fb1;
+      --primary-strong: #1a56db;
+      --secondary: #006d36;
+      --shadow: 0 20px 40px rgba(25, 28, 30, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(109, 254, 156, 0.12) 0%, transparent 28%),
+        radial-gradient(circle at 88% 2%, rgba(26, 86, 219, 0.1) 0%, transparent 24%),
+        linear-gradient(180deg, #f7f9fb 0%, #eef2f6 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .account-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #eef3ff, #f4fffb);
+      box-shadow: 0 8px 18px rgba(26, 86, 219, 0.12);
+    }
+
+    .account-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--secondary), #22c55e);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+    }
+
+    .account-label,
+    .account-name {
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .account-label { color: var(--muted); }
+    .account-name { color: var(--primary); }
+
+    button {
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font: inherit;
+    }
+
+    #backBtn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      box-shadow: 0 8px 18px rgba(26, 86, 219, 0.18);
+    }
+
+    #logoutBtn {
+      background: linear-gradient(135deg, #0a9396, #005f73);
+      box-shadow: 0 8px 18px rgba(10, 147, 150, 0.2);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .score-panel {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .score-head h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .score-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .score-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .query-panel {
+      display: grid;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #f9fbff;
+      padding: 12px;
+    }
+
+    .query-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .query-field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .query-field label {
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    .query-field select {
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      padding: 10px 12px;
+    }
+
+    .query-help {
+      color: var(--muted);
+      font-size: .88rem;
+      min-height: 20px;
+    }
+
+    #refreshBtn {
+      background: linear-gradient(135deg, var(--secondary), #0a7d42);
+      box-shadow: 0 8px 18px rgba(10, 125, 66, 0.2);
+    }
+
+    #status {
+      color: var(--muted);
+      font-size: .9rem;
+      min-height: 20px;
+    }
+
+    .score-table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: auto;
+      background: #fff;
+    }
+
+    .score-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 960px;
+      font-size: .88rem;
+    }
+
+    .score-table th,
+    .score-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #ecf0f4;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    .score-table th {
+      background: #f3f6fb;
+      font-size: .82rem;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .score-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .score-input {
+      width: 88px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .score-edit-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .save-state {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .78rem;
+      font-weight: 800;
+      line-height: 1;
+      user-select: none;
+      transition: all .2s ease;
+    }
+
+    .save-state.pending {
+      color: transparent;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .save-state.saving {
+      color: #1d4ed8;
+      background: #dbeafe;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.25);
+    }
+
+    .save-state.saved {
+      color: #fff;
+      background: #16a34a;
+      border-color: #15803d;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+    }
+
+    .save-state.error {
+      color: #fff;
+      background: #dc2626;
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    .action-buttons {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .view-btn {
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #e0ecff, #eef4ff);
+      color: #1f3b8f;
+      font-size: .82rem;
+      font-weight: 700;
+      border: 1px solid #b8cdf8;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(50, 100, 220, 0.12);
+    }
+
+    .view-btn:hover {
+      filter: brightness(0.98);
+    }
+
+    .score-meta {
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.45;
+    }
+
+    .warning-box {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 900px) {
+      .hero-head { flex-direction: column; align-items: stretch; }
+      .hero-tools { justify-content: space-between; }
+      .score-toolbar { justify-content: flex-start; }
+      .query-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="panel hero">
+      <div class="hero-head">
+        <h1>Quản Lý Điểm Học Sinh</h1>
+        <div class="hero-tools">
+          <div class="account-badge" aria-live="polite">
+            <span class="account-dot" aria-hidden="true"></span>
+            <span class="account-label">Tài khoản đăng nhập</span>
+            <span id="teacherAccountText" class="account-name">Đang tải...</span>
+          </div>
+          <button id="backBtn" type="button">Về Dashboard giáo viên</button>
+          <button id="logoutBtn" type="button">Đăng xuất</button>
+        </div>
+      </div>
+      <p>Trang chuyên biệt cho giáo viên theo dõi học sinh đã nộp đề và nhập điểm từng bài thi.</p>
+    </section>
+
+    <section class="panel score-panel">
+      <div class="score-head">
+        <h3>Theo dõi nộp bài và nhập điểm</h3>
+        <p>Danh sách hiển thị theo dữ liệu nộp bài thực tế. Sau khi lưu điểm, học sinh sẽ nhận thông báo tại biểu tượng chuông.</p>
+      </div>
+      <div id="accessWarning" class="warning-box" hidden></div>
+      <div class="score-toolbar">
+        <button id="refreshBtn" type="button">Cập nhật danh sách</button>
+        <div id="status">Đang chờ tải dữ liệu.</div>
+      </div>
+      <div class="query-panel">
+        <div class="query-row">
+          <div class="query-field">
+            <select id="schoolSelect" aria-label="Chọn trường">
+              <option value="">-- Chọn trường --</option>
+            </select>
+          </div>
+          <div class="query-field">
+            <select id="classSelect" aria-label="Chọn lớp" disabled>
+              <option value="">-- Chọn lớp --</option>
+            </select>
+          </div>
+        </div>
+        <div id="queryHelp" class="query-help">Vui lòng chọn trường và lớp để hiển thị bảng nhập điểm.</div>
+      </div>
+      <div id="scoreTableWrap" class="score-table-wrap" hidden>
+        <table class="score-table">
+          <thead>
+            <tr>
+              <th>STT</th>
+              <th>Học sinh</th>
+              <th>Trường / Lớp</th>
+              <th>Đề</th>
+              <th>Nộp lúc</th>
+              <th>Điểm (0-10)</th>
+              <th>Cập nhật</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="scoreboardBody">
+            <tr><td colspan="8">Chưa có dữ liệu nộp bài.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const API_BASE = window.API_BASE_URL || "http://127.0.0.1:5000";
+    const currentUsername = String(sessionStorage.getItem("currentUsername") || "").trim();
+    const currentRole = String(sessionStorage.getItem("currentRole") || "").trim().toLowerCase();
+    const currentFullName = String(sessionStorage.getItem("currentFullName") || "").trim();
+
+    const teacherAccountText = document.getElementById("teacherAccountText");
+    const backBtn = document.getElementById("backBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const statusEl = document.getElementById("status");
+    const schoolSelectEl = document.getElementById("schoolSelect");
+    const classSelectEl = document.getElementById("classSelect");
+    const queryHelpEl = document.getElementById("queryHelp");
+    const scoreTableWrapEl = document.getElementById("scoreTableWrap");
+    const scoreboardBody = document.getElementById("scoreboardBody");
+    const accessWarningEl = document.getElementById("accessWarning");
+    let allSubmissionRows = [];
+
+    function hasTeacherAccess() {
+      return currentRole === "teacher" && Boolean(currentUsername);
+    }
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDateTime(value) {
+      const text = String(value || "").trim();
+      if (!text) return "—";
+      const date = new Date(text);
+      if (Number.isNaN(date.getTime())) return text;
+      return date.toLocaleString("vi-VN", { hour12: false });
+    }
+
+    function setStatus(text, isError = false) {
+      statusEl.textContent = text;
+      statusEl.style.color = isError ? "#b91c1c" : "var(--muted)";
+    }
+
+    function setQueryHelp(text, isError = false) {
+      if (!queryHelpEl) return;
+      queryHelpEl.textContent = text;
+      queryHelpEl.style.color = isError ? "#b91c1c" : "var(--muted)";
+    }
+
+    function normalizedValue(value) {
+      return String(value || "").trim();
+    }
+
+    function classifiedRows() {
+      return allSubmissionRows.filter((row) => normalizedValue(row.schoolName) && normalizedValue(row.homeroomClass));
+    }
+
+    function schoolOptions() {
+      return [...new Set(classifiedRows().map((row) => normalizedValue(row.schoolName)))].filter(Boolean).sort((a, b) => a.localeCompare(b, "vi"));
+    }
+
+    function classOptions(schoolName) {
+      const school = normalizedValue(schoolName);
+      if (!school) return [];
+      return [...new Set(
+        classifiedRows()
+          .filter((row) => normalizedValue(row.schoolName) === school)
+          .map((row) => normalizedValue(row.homeroomClass))
+      )].filter(Boolean).sort((a, b) => a.localeCompare(b, "vi"));
+    }
+
+    function filteredRowsBySelection(schoolName, className) {
+      const school = normalizedValue(schoolName);
+      const clazz = normalizedValue(className);
+      if (!school || !clazz) return [];
+      return classifiedRows().filter((row) =>
+        normalizedValue(row.schoolName) === school && normalizedValue(row.homeroomClass) === clazz
+      );
+    }
+
+    function updateLocalScoreEntry(username, examId, scoreEntry) {
+      const userKey = normalizedValue(username).toLowerCase();
+      const examKey = normalizedValue(examId);
+      if (!userKey || !examKey || !scoreEntry) return;
+
+      for (const row of allSubmissionRows) {
+        if (normalizedValue(row.username).toLowerCase() !== userKey) continue;
+        if (normalizedValue(row.examId) !== examKey) continue;
+        row.score = scoreEntry.score;
+        row.gradedAt = scoreEntry.updatedAt || row.gradedAt || "";
+        row.gradedBy = scoreEntry.updatedBy || row.gradedBy || "";
+        break;
+      }
+    }
+
+    function setRowSaveState(stateEl, state, titleText = "") {
+      if (!stateEl) return;
+      stateEl.classList.remove("pending", "saving", "saved", "error");
+      stateEl.classList.add(state);
+      stateEl.textContent = state === "saved" || state === "saving" || state === "error" ? "✓" : "✓";
+      if (titleText) stateEl.title = titleText;
+    }
+
+    async function saveScoreFromInput(inputEl) {
+      if (!inputEl) return false;
+      const rowEl = inputEl.closest("tr");
+      const stateEl = rowEl ? rowEl.querySelector("[data-save-state]") : null;
+      const metaCell = rowEl ? rowEl.querySelector(".score-meta") : null;
+      const viewBtn = rowEl ? rowEl.querySelector("[data-view-submission]") : null;
+
+      const username = String(inputEl.dataset.username || "").trim();
+      const examId = String(inputEl.dataset.examId || "").trim();
+      const rawScore = String(inputEl.value || "").trim();
+
+      if (!username || !examId) {
+        setRowSaveState(stateEl, "error", "Thiếu thông tin học sinh hoặc mã đề.");
+        setStatus("Thiếu thông tin học sinh hoặc mã đề để lưu điểm.", true);
+        return false;
+      }
+
+      if (!rawScore) {
+        setRowSaveState(stateEl, "pending", "Chưa nhập điểm.");
+        setStatus(`Vui lòng nhập điểm cho học sinh ${username}, đề ${examId}.`, true);
+        return false;
+      }
+
+      const scoreNumber = Number(rawScore);
+      if (!Number.isFinite(scoreNumber) || scoreNumber < 0 || scoreNumber > 10) {
+        setRowSaveState(stateEl, "error", "Điểm không hợp lệ.");
+        setStatus("Điểm chỉ được trong khoảng 0 đến 10.", true);
+        return false;
+      }
+
+      setRowSaveState(stateEl, "saving", "Đang lưu điểm...");
+      inputEl.disabled = true;
+      if (viewBtn) viewBtn.disabled = true;
+      setStatus(`Đang lưu điểm cho ${username} - đề ${examId}...`);
+
+      try {
+        const res = await fetch(`${API_BASE}/api/exam-scores`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            teacherUsername: currentUsername,
+            username,
+            examId,
+            score: Number(scoreNumber.toFixed(2))
+          })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.error) {
+          throw new Error(json.error || "Không lưu được điểm.");
+        }
+
+        const entry = json.scoreEntry || {};
+        const updatedEntry = {
+          score: typeof entry.score === "number" ? entry.score : Number(scoreNumber.toFixed(2)),
+          updatedBy: String(entry.updatedBy || currentUsername || "Giáo viên"),
+          updatedAt: String(entry.updatedAt || new Date().toISOString())
+        };
+
+        if (metaCell) {
+          metaCell.innerHTML = `${escapeHtml(updatedEntry.updatedBy)}<br><small>${formatDateTime(updatedEntry.updatedAt)}</small>`;
+        }
+        inputEl.value = String(updatedEntry.score);
+        inputEl.dataset.lastSavedScore = String(updatedEntry.score);
+        updateLocalScoreEntry(username, examId, updatedEntry);
+        setRowSaveState(stateEl, "saved", "Đã lưu điểm.");
+        setStatus(
+          json.notificationPushed
+            ? `Đã lưu điểm và gửi thông báo cho học sinh ${username}.`
+            : `Đã lưu điểm cho học sinh ${username}.`
+        );
+        return true;
+      } catch (error) {
+        setRowSaveState(stateEl, "error", "Lưu điểm thất bại.");
+        setStatus(error.message || "Không lưu được điểm.", true);
+        return false;
+      } finally {
+        inputEl.disabled = false;
+        if (viewBtn) viewBtn.disabled = false;
+      }
+    }
+
+    function renderRows(rows) {
+      if (!Array.isArray(rows) || !rows.length) {
+        scoreboardBody.innerHTML = `<tr><td colspan="8">Chưa có dữ liệu nộp bài.</td></tr>`;
+        return;
+      }
+
+      scoreboardBody.innerHTML = rows.map((row, index) => {
+        const username = escapeHtml(row.username || "");
+        const fullName = escapeHtml(row.fullName || row.username || "");
+        const schoolName = escapeHtml(row.schoolName || "");
+        const homeroomClass = escapeHtml(row.homeroomClass || "");
+        const examGrade = escapeHtml(row.examGrade || "");
+        const examId = escapeHtml(row.examId || "");
+        const submittedAt = formatDateTime(row.submittedAt || "");
+        const scoreValue = row.score === null || typeof row.score === "undefined" ? "" : String(row.score);
+        const hasSavedScore = scoreValue !== "";
+        const gradedBy = escapeHtml(row.gradedBy || "");
+        const gradedAt = formatDateTime(row.gradedAt || "");
+        const meta = row.gradedAt ? `${gradedBy || "Giáo viên"}<br><small>${gradedAt}</small>` : "Chưa chấm";
+        const saveStateClass = hasSavedScore ? "saved" : "pending";
+        const saveStateTitle = hasSavedScore ? "Đã lưu điểm." : "Chưa lưu điểm.";
+
+        return `
+          <tr>
+            <td>${index + 1}</td>
+            <td><strong>${fullName}</strong><br><small>@${username}</small></td>
+            <td>${schoolName || "—"}<br><small>${homeroomClass || "—"}${examGrade ? ` • Lớp KT ${examGrade}` : ""}</small></td>
+            <td><strong>Đề ${examId}</strong></td>
+            <td>${submittedAt}</td>
+            <td>
+              <div class="score-edit-wrap">
+                <input class="score-input" type="number" min="0" max="10" step="0.1" value="${escapeHtml(scoreValue)}" data-score-input data-username="${username}" data-exam-id="${examId}" data-last-saved-score="${escapeHtml(scoreValue)}" />
+                <span class="save-state ${saveStateClass}" data-save-state title="${saveStateTitle}">✓</span>
+              </div>
+            </td>
+            <td class="score-meta">${meta}</td>
+            <td>
+              <div class="action-buttons">
+                <button class="view-btn" type="button" data-view-submission data-username="${username}" data-exam-id="${examId}">Xem bài nộp</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      scoreboardBody.querySelectorAll("[data-score-input]").forEach((input) => {
+        const stateEl = input.closest("tr")?.querySelector("[data-save-state]");
+        input.addEventListener("input", () => {
+          const current = String(input.value || "").trim();
+          const lastSaved = String(input.dataset.lastSavedScore || "").trim();
+          if (!current) {
+            setRowSaveState(stateEl, "pending", "Chưa lưu điểm.");
+            return;
+          }
+          if (current === lastSaved) {
+            setRowSaveState(stateEl, "saved", "Đã lưu điểm.");
+            return;
+          }
+          setRowSaveState(stateEl, "pending", "Có thay đổi, chưa lưu.");
+        });
+
+        input.addEventListener("keydown", async (event) => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          await saveScoreFromInput(input);
+        });
+
+        input.addEventListener("blur", async () => {
+          const current = String(input.value || "").trim();
+          const lastSaved = String(input.dataset.lastSavedScore || "").trim();
+          if (current === lastSaved) return;
+          await saveScoreFromInput(input);
+        });
+      });
+
+      scoreboardBody.querySelectorAll("[data-view-submission]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const username = String(btn.dataset.username || "").trim();
+          const examId = String(btn.dataset.examId || "").trim();
+          if (!username || !examId) {
+            setStatus("Thiếu thông tin để mở chi tiết bài nộp.", true);
+            return;
+          }
+          const params = new URLSearchParams({
+            teacherUsername: currentUsername,
+            username,
+            examId
+          });
+          window.location.href = `xembainopHS.html?${params.toString()}`;
+        });
+      });
+    }
+
+    function renderSchoolSelect(selectedSchool = "") {
+      if (!schoolSelectEl) return;
+      const options = schoolOptions();
+      schoolSelectEl.innerHTML = `<option value="">-- Chọn trường --</option>` +
+        options.map((school) => `<option value="${escapeHtml(school)}">${escapeHtml(school)}</option>`).join("");
+      if (selectedSchool && options.includes(selectedSchool)) {
+        schoolSelectEl.value = selectedSchool;
+      } else {
+        schoolSelectEl.value = "";
+      }
+    }
+
+    function renderClassSelect(schoolName, selectedClass = "") {
+      if (!classSelectEl) return;
+      const options = classOptions(schoolName);
+      classSelectEl.innerHTML = `<option value="">-- Chọn lớp --</option>` +
+        options.map((className) => `<option value="${escapeHtml(className)}">${escapeHtml(className)}</option>`).join("");
+      classSelectEl.disabled = !normalizedValue(schoolName);
+      if (selectedClass && options.includes(selectedClass)) {
+        classSelectEl.value = selectedClass;
+      } else {
+        classSelectEl.value = "";
+      }
+    }
+
+    function applySelectionRender() {
+      const school = schoolSelectEl ? normalizedValue(schoolSelectEl.value) : "";
+      const className = classSelectEl ? normalizedValue(classSelectEl.value) : "";
+
+      if (!school) {
+        if (scoreTableWrapEl) scoreTableWrapEl.hidden = true;
+        setQueryHelp("Vui lòng chọn trường để tiếp tục.");
+        return;
+      }
+      if (!className) {
+        if (scoreTableWrapEl) scoreTableWrapEl.hidden = true;
+        setQueryHelp("Vui lòng chọn lớp để hiển thị bảng nhập điểm.");
+        return;
+      }
+
+      const rows = filteredRowsBySelection(school, className);
+      if (scoreTableWrapEl) scoreTableWrapEl.hidden = false;
+      renderRows(rows);
+      setQueryHelp(`Đang hiển thị lớp ${className} - ${school}.`);
+      setStatus(`Đã lọc ${rows.length} lượt nộp bài trong lớp đã chọn.`);
+    }
+
+    async function loadSubmissions(showLoading = true) {
+      if (!hasTeacherAccess()) {
+        allSubmissionRows = [];
+        renderRows([]);
+        if (scoreTableWrapEl) scoreTableWrapEl.hidden = true;
+        if (schoolSelectEl) {
+          schoolSelectEl.innerHTML = `<option value="">-- Chọn trường --</option>`;
+          schoolSelectEl.value = "";
+        }
+        if (classSelectEl) {
+          classSelectEl.innerHTML = `<option value="">-- Chọn lớp --</option>`;
+          classSelectEl.value = "";
+          classSelectEl.disabled = true;
+        }
+        setQueryHelp("Chỉ tài khoản giáo viên mới có quyền sử dụng chức năng này.", true);
+        setStatus("Tài khoản hiện tại không có quyền nhập điểm.", true);
+        return;
+      }
+      if (showLoading) setStatus("Đang tải danh sách học sinh đã nộp bài...");
+      refreshBtn.disabled = true;
+      try {
+        const keepSchool = schoolSelectEl ? normalizedValue(schoolSelectEl.value) : "";
+        const keepClass = classSelectEl ? normalizedValue(classSelectEl.value) : "";
+        const res = await fetch(`${API_BASE}/api/exam-submissions?teacherUsername=${encodeURIComponent(currentUsername)}`);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.error) {
+          throw new Error(json.error || "Không tải được danh sách nộp bài.");
+        }
+        allSubmissionRows = Array.isArray(json.rows) ? json.rows : [];
+
+        const groupedRows = classifiedRows();
+        renderSchoolSelect(keepSchool);
+        const nextSchool = schoolSelectEl ? normalizedValue(schoolSelectEl.value) : "";
+        renderClassSelect(nextSchool, keepClass);
+
+        if (!groupedRows.length) {
+          if (scoreTableWrapEl) scoreTableWrapEl.hidden = true;
+          renderRows([]);
+          setQueryHelp("Chưa có nhóm học sinh đã phân loại trường/lớp để nhập điểm.", true);
+          setStatus(`Đã tải ${allSubmissionRows.length} lượt nộp bài, nhưng chưa đủ dữ liệu trường/lớp để phân nhóm.`);
+        } else {
+          applySelectionRender();
+          const selectedSchool = schoolSelectEl ? normalizedValue(schoolSelectEl.value) : "";
+          const selectedClass = classSelectEl ? normalizedValue(classSelectEl.value) : "";
+          if (!selectedSchool || !selectedClass) {
+            setQueryHelp("Vui lòng chọn trường và lớp để hiển thị bảng nhập điểm.");
+            setStatus(`Đã tải ${allSubmissionRows.length} lượt nộp bài. Có ${groupedRows.length} lượt thuộc nhóm đã phân loại.`);
+          }
+        }
+      } catch (error) {
+        allSubmissionRows = [];
+        renderRows([]);
+        if (scoreTableWrapEl) scoreTableWrapEl.hidden = true;
+        if (schoolSelectEl) {
+          schoolSelectEl.innerHTML = `<option value="">-- Chọn trường --</option>`;
+          schoolSelectEl.value = "";
+        }
+        if (classSelectEl) {
+          classSelectEl.innerHTML = `<option value="">-- Chọn lớp --</option>`;
+          classSelectEl.value = "";
+          classSelectEl.disabled = true;
+        }
+        setQueryHelp(error.message || "Không tải được dữ liệu truy vấn.", true);
+        setStatus(error.message || "Không tải được danh sách nộp bài.", true);
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    const accountDisplay = currentFullName || currentUsername || "Chưa xác định";
+    teacherAccountText.textContent = accountDisplay;
+    teacherAccountText.title = currentUsername ? `${accountDisplay} (@${currentUsername})` : accountDisplay;
+
+    if (!hasTeacherAccess()) {
+      accessWarningEl.hidden = false;
+      accessWarningEl.textContent = "Chỉ tài khoản giáo viên mới có quyền nhập điểm học sinh. Vui lòng đăng nhập lại bằng tài khoản giáo viên.";
+    }
+
+    if (schoolSelectEl) {
+      schoolSelectEl.addEventListener("change", () => {
+        const school = normalizedValue(schoolSelectEl.value);
+        renderClassSelect(school, "");
+        applySelectionRender();
+      });
+    }
+
+    if (classSelectEl) {
+      classSelectEl.addEventListener("change", () => {
+        applySelectionRender();
+      });
+    }
+
+    refreshBtn.addEventListener("click", () => loadSubmissions(true));
+    backBtn.addEventListener("click", () => {
+      window.location.href = "giaovien.html";
+    });
+    logoutBtn.addEventListener("click", () => {
+      window.location.href = "index0.html";
+    });
+
+    loadSubmissions(true);
+    if (hasTeacherAccess()) {
+      setInterval(() => loadSubmissions(false), 30000);
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,956 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập | MathLab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#059669',
+            'primary-deep': '#065f46',
+            'primary-soft': '#d1fae5',
+            ink: '#172026',
+            muted: '#52606d',
+            shell: '#f7fbf9',
+            line: '#d9e6df',
+            warm: '#f59e0b'
+          },
+          fontFamily: {
+            headline: ['Manrope', 'sans-serif'],
+            body: ['Inter', 'sans-serif']
+          },
+          boxShadow: {
+            panel: '0 28px 70px rgba(8, 43, 33, 0.14)',
+            float: '0 20px 40px rgba(5, 150, 105, 0.18)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .role-btn,
+    .tab-btn,
+    .action {
+      transition: all 0.2s ease;
+    }
+
+    .role-btn.active {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 14px 28px rgba(5, 150, 105, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: #065f46;
+      box-shadow: 0 10px 24px rgba(23, 32, 38, 0.08);
+    }
+
+    .tab-btn.disabled,
+    .cta-link.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      cursor: not-allowed;
+    }
+
+    form {
+      display: none;
+    }
+
+    form.active {
+      display: grid;
+    }
+
+    .status.ok {
+      color: #047857;
+    }
+
+    .ghost-panel {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(18px);
+    }
+
+    .cta-link {
+      color: #d97706;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 70;
+      min-width: 18rem;
+      max-width: min(28rem, calc(100vw - 2rem));
+      padding: 0.95rem 1rem;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.96);
+      color: #172026;
+      box-shadow: 0 20px 44px rgba(23, 32, 38, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast.success {
+      border-color: rgba(16, 185, 129, 0.24);
+    }
+
+    .toast-title {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #047857;
+    }
+
+    .toast-text {
+      display: block;
+      margin-top: 0.2rem;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #52606d;
+    }
+
+    .onboarding-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(8px);
+    }
+
+    .onboarding-modal.show {
+      display: flex;
+    }
+
+    .grade-btn {
+      transition: all 0.2s ease;
+    }
+
+    .grade-btn.selected {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 14px 28px rgba(5, 150, 105, 0.18);
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 1.1rem;
+      border-radius: 999px;
+      background: rgba(209, 250, 229, 0.88);
+      color: #065f46;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      box-shadow: 0 12px 30px rgba(5, 150, 105, 0.08);
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #059669, #34d399);
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.12);
+    }
+
+    .section-heading-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2rem;
+      padding: 2.25rem 1.5rem 1.5rem;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.75));
+      box-shadow: 0 24px 60px rgba(23, 32, 38, 0.08);
+    }
+
+    .section-heading-shell::after {
+      content: "";
+      position: absolute;
+      inset: auto -2.5rem -2.5rem auto;
+      width: 9rem;
+      height: 9rem;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.18), rgba(16, 185, 129, 0));
+      pointer-events: none;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-title-vn {
+      font-family: "Be Vietnam Pro", sans-serif;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
+
+    .section-subtitle {
+      max-width: 40rem;
+      margin: 0.9rem auto 0;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #52606d;
+    }
+
+    .hero-grid {
+      align-items: start;
+    }
+
+    .hero-copy {
+      min-height: 40rem;
+    }
+
+    .auth-shell {
+      min-height: 40rem;
+    }
+
+    .auth-top {
+      min-height: 7.5rem;
+    }
+
+    .auth-form {
+      min-height: 23rem;
+      align-content: start;
+    }
+
+    .learn-more-action {
+      position: fixed;
+      left: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1rem;
+      background: rgba(255, 255, 255, 0.92);
+      color: #065f46;
+      box-shadow: 0 14px 30px rgba(6, 95, 70, 0.22);
+      cursor: pointer;
+      animation: learnMoreFloat 1.8s ease-in-out infinite;
+    }
+
+    .learn-more-action:hover {
+      background: #ffffff;
+    }
+
+    @keyframes learnMoreFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @media (max-width: 1023px) {
+      .hero-copy,
+      .auth-shell,
+      .auth-top,
+      .auth-form {
+        min-height: 0;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-body text-ink antialiased">
+  <div id="toast" class="toast" aria-live="polite">
+    <span id="toastTitle" class="toast-title"></span>
+    <span id="toastText" class="toast-text"></span>
+  </div>
+  <div id="studentOnboardingModal" class="onboarding-modal" aria-modal="true" role="dialog" aria-labelledby="onboardingTitle">
+    <div class="ghost-panel w-full max-w-2xl rounded-[2rem] border border-white/70 p-6 shadow-panel md:p-8">
+      <div class="mb-6">
+        <p class="inline-flex items-center gap-2 rounded-full bg-primary-soft px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-primary-deep">
+          <span class="material-symbols-outlined text-base">assignment</span>
+          Thiết lập lần đầu
+        </p>
+        <h2 id="onboardingTitle" class="mt-4 font-headline text-3xl font-extrabold text-slate-900">Hoàn tất thông tin trước khi vào lớp kiểm tra</h2>
+        <p class="mt-3 text-sm leading-7 text-muted">
+          Học sinh cần điền thông tin trường, lớp sinh hoạt và chọn lớp kiểm tra trước khi chuyển tới trang làm bài.
+        </p>
+      </div>
+
+      <form id="studentOnboardingForm" class="grid gap-5">
+        <div class="grid gap-2">
+          <label for="schoolNameInput" class="text-sm font-bold text-slate-800">Tên trường viết hoa có dấu</label>
+          <input id="schoolNameInput" type="text" placeholder="VD: TRƯỜNG THCS NGUYỄN DU" class="w-full rounded-2xl border border-line bg-slate-50 px-5 py-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" required />
+        </div>
+
+        <div class="grid gap-2">
+          <label for="homeroomClassInput" class="text-sm font-bold text-slate-800">Lớp sinh hoạt</label>
+          <input id="homeroomClassInput" type="text" placeholder="VD: 8A1" class="w-full rounded-2xl border border-line bg-slate-50 px-5 py-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" required />
+        </div>
+
+        <div class="grid gap-3">
+          <p class="text-sm font-bold text-slate-800">Chọn lớp kiểm tra</p>
+          <div class="grid grid-cols-5 gap-3">
+            <button class="grade-btn rounded-2xl border border-line bg-slate-100 px-4 py-4 text-base font-extrabold text-slate-400" type="button" data-grade="6" disabled>6</button>
+            <button class="grade-btn rounded-2xl border border-line bg-slate-100 px-4 py-4 text-base font-extrabold text-slate-400" type="button" data-grade="7" disabled>7</button>
+            <button class="grade-btn rounded-2xl border border-line bg-white px-4 py-4 text-base font-extrabold text-primary" type="button" data-grade="8">8</button>
+            <button class="grade-btn rounded-2xl border border-line bg-slate-100 px-4 py-4 text-base font-extrabold text-slate-400" type="button" data-grade="9" disabled>9</button>
+            <button class="grade-btn rounded-2xl border border-line bg-white px-4 py-4 text-base font-extrabold text-primary" type="button" data-grade="10">10</button>
+          </div>
+        </div>
+
+        <p id="onboardingStatus" class="min-h-[24px] text-sm font-bold text-amber-700"></p>
+
+        <button class="action flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-emerald-400 px-5 py-4 text-base font-extrabold text-white shadow-float" type="submit">
+          Tiếp tục vào lớp kiểm tra
+          <span class="material-symbols-outlined text-xl">arrow_forward</span>
+        </button>
+      </form>
+    </div>
+  </div>
+  <main class="relative overflow-hidden min-h-screen">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.16),_transparent_28%),radial-gradient(circle_at_top_right,_rgba(251,191,36,0.14),_transparent_20%),linear-gradient(160deg,_#f7fbf9_0%,_#eef8f3_48%,_#f8fcfb_100%)]"></div>
+    <div class="absolute top-0 right-0 h-full w-1/2 translate-x-1/4 -skew-x-12 bg-primary-soft/50 pointer-events-none"></div>
+    <div class="absolute bottom-10 left-8 h-64 w-64 rounded-full bg-primary/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative mx-auto max-w-[1580px] px-6 py-10 md:px-8 md:py-14">
+      <div class="mb-10 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div>
+          <a href="#" class="font-headline text-3xl font-extrabold tracking-tight text-primary">MathLab</a>
+          <p class="mt-2 max-w-3xl text-sm leading-6 text-muted">
+            (C) Nguyễn Viết Duy Bảo - Hoàng Hữu Đông - Lê Bùi Quỳnh Chi - Nguyễn Thị Ly Nơ - Dương Khánh Huyền
+          </p>
+        </div>
+        <div class="inline-flex w-fit items-center gap-2 rounded-full border border-primary/15 bg-white/80 px-4 py-2 text-sm font-semibold text-primary shadow-sm backdrop-blur">
+          <span class="material-symbols-outlined text-lg">school</span>
+          Sẵn sàng đăng nhập và bắt đầu
+        </div>
+      </div>
+
+      <div class="hero-grid grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <section class="hero-copy space-y-6 lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-primary/10 bg-primary-soft px-5 py-3 text-sm font-bold uppercase tracking-[0.18em] text-primary-deep">
+            <span class="material-symbols-outlined text-lg">auto_stories</span>
+            Nền tảng học tập thông minh
+          </div>
+
+          <div class="space-y-4">
+            <h1 class="hero-title-vn max-w-4xl text-4xl font-extrabold text-slate-900 md:text-6xl lg:text-7xl">
+              Hệ thống kiểm tra<br />đánh giá năng lực<br /><span class="whitespace-nowrap">Toán học <span class="text-primary">- MathLab</span></span>
+            </h1>
+          </div>
+
+          <div class="relative hidden max-w-2xl md:block">
+            <div class="absolute -left-4 -top-4 h-24 w-24 border-l-4 border-t-4 border-primary/25"></div>
+            <img
+              src="Scr.png"
+              alt="Giao diện tham chiếu MathLab"
+              class="h-[23.5rem] w-full rounded-[2rem] object-cover object-top shadow-panel"
+            />
+            <div class="absolute -bottom-6 -right-6 rounded-3xl bg-primary-soft px-5 py-4 shadow-float">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-3xl text-primary">workspace_premium</span>
+                <div>
+                  <p class="text-sm font-bold text-primary-deep">MathLab</p>
+                  <p class="text-xs text-muted">Học tập thông minh, trực quan, hiện đại</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-5">
+          <div class="auth-shell ghost-panel rounded-[2rem] border border-white/70 p-7 shadow-panel md:p-10">
+            <div class="auth-top mb-8">
+              <div class="mb-5 flex gap-3">
+                <button class="role-btn active flex-1 rounded-2xl border border-line bg-slate-100 px-4 py-4 text-base font-extrabold text-slate-700" data-role="student" type="button">Học sinh</button>
+                <button class="role-btn flex-1 rounded-2xl border border-line bg-slate-100 px-4 py-4 text-base font-extrabold text-slate-700" data-role="teacher" type="button">Giáo viên</button>
+              </div>
+              <div class="tabs grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-2">
+                <button class="tab-btn active rounded-2xl px-4 py-3 text-sm font-extrabold text-slate-600" data-tab="login" type="button">Đăng nhập</button>
+                <button class="tab-btn rounded-2xl px-4 py-3 text-sm font-extrabold text-slate-600" data-tab="register" type="button">Đăng ký</button>
+              </div>
+              <p class="mt-5 text-sm leading-6 text-muted">Vui lòng đăng nhập để tiếp tục lộ trình học tập và quản lý tiến độ trên hệ thống.</p>
+            </div>
+
+            <form id="loginForm" class="auth-form active gap-5" autocomplete="off">
+              <div class="grid gap-2">
+                <label for="loginUser" class="text-sm font-bold text-slate-800">Tên đăng nhập</label>
+                <input id="loginUser" type="text" placeholder="Nhập tên đăng nhập" required class="w-full rounded-2xl border border-line bg-slate-50 px-5 py-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" />
+              </div>
+
+              <div class="grid gap-2">
+                <label for="loginPass" class="text-sm font-bold text-slate-800">Mật khẩu</label>
+                <input id="loginPass" type="password" placeholder="Nhập mật khẩu" required class="w-full rounded-2xl border border-line bg-slate-50 px-5 py-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" />
+              </div>
+
+              <button class="action flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-emerald-400 px-5 py-4 text-base font-extrabold text-white shadow-float" type="submit">
+                Đăng nhập
+                <span class="material-symbols-outlined text-xl">login</span>
+              </button>
+              <p class="text-center text-sm leading-7 text-muted">
+                Chưa có tài khoản?
+                <span class="cta-link" data-tab-switch="register">Đăng ký ngay</span>
+                để bắt đầu hành trình chinh phục Toán học.
+              </p>
+            </form>
+
+            <form id="registerForm" class="auth-form gap-5" autocomplete="off">
+              <div class="grid gap-2">
+                <label for="regName" class="text-sm font-bold text-slate-800">Họ và tên</label>
+                <input id="regName" type="text" placeholder="Nguyễn Văn A" required class="w-full rounded-2xl border border-line bg-slate-50 px-5 py-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" />
+              </div>
+
+              <div class="grid gap-2">
+                <label for="regUser" class="text-sm font-bold text-slate-800">Tên đăng nhập</label>
+                <input id="regUser" type="text" placeholder="tài khoản mới" required class="w-full rounded-2xl border border-line bg-slate-50 px-5 py-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" />
+              </div>
+
+              <div class="grid gap-2">
+                <label for="regPass" class="text-sm font-bold text-slate-800">Mật khẩu</label>
+                <input id="regPass" type="password" placeholder="Tối thiểu 6 ký tự" required class="w-full rounded-2xl border border-line bg-slate-50 px-5 py-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" />
+              </div>
+
+              <div class="grid gap-2">
+                <label for="regPassConfirm" class="text-sm font-bold text-slate-800">Nhập lại mật khẩu</label>
+                <input id="regPassConfirm" type="password" placeholder="Nhập lại mật khẩu" required class="w-full rounded-2xl border border-line bg-slate-50 px-5 py-4 text-base text-slate-900 placeholder:text-slate-400 focus:border-primary focus:ring-primary" />
+              </div>
+
+              <button class="action w-full rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 px-5 py-4 text-base font-extrabold text-white shadow-lg" type="submit">Đăng ký</button>
+            </form>
+
+            <div id="status" class="status mt-5 min-h-[28px] text-sm font-bold leading-6 text-amber-700" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+
+      <section id="learnMoreSection" class="mt-24">
+        <div class="mb-14 text-center">
+          <div class="section-heading-shell">
+            <div class="section-kicker mx-auto w-fit">Lợi thế nổi bật</div>
+            <h2 class="section-title mt-5 font-headline font-extrabold text-slate-900">Tại sao nên chọn MathLab?</h2>
+            <p class="section-subtitle">
+              Một nền tảng được tổ chức khoa học để hỗ trợ học sinh và giáo viên theo dõi quá trình học tập rõ ràng, trực quan và hiệu quả hơn.
+            </p>
+            <div class="mx-auto mt-6 h-1.5 w-28 rounded-full bg-gradient-to-r from-primary to-emerald-300"></div>
+          </div>
+        </div>
+        <div class="grid gap-8 md:grid-cols-3">
+          <article class="ghost-panel rounded-[1.75rem] p-8 shadow-sm">
+            <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+              <span class="material-symbols-outlined text-3xl">quiz</span>
+            </div>
+            <h3 class="font-headline text-xl font-extrabold text-slate-900">Đề thi đa dạng</h3>
+            <p class="mt-3 leading-7 text-muted">Ngân hàng câu hỏi được tổ chức có hệ thống, hỗ trợ xây dựng quá trình học tập rõ ràng và hiệu quả.</p>
+          </article>
+          <article class="ghost-panel rounded-[1.75rem] p-8 shadow-sm">
+            <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+              <span class="material-symbols-outlined text-3xl">bolt</span>
+            </div>
+            <h3 class="font-headline text-xl font-extrabold text-slate-900">Phản hồi tức thì</h3>
+            <p class="mt-3 leading-7 text-muted">Hệ thống cho phép thao tác nhanh, hỗ trợ học sinh và giáo viên xử lý các bước làm việc mạch lạc hơn.</p>
+          </article>
+          <article class="ghost-panel rounded-[1.75rem] p-8 shadow-sm">
+            <div class="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
+              <span class="material-symbols-outlined text-3xl">monitoring</span>
+            </div>
+            <h3 class="font-headline text-xl font-extrabold text-slate-900">Báo cáo tiến độ</h3>
+            <p class="mt-3 leading-7 text-muted">Dữ liệu học tập được theo dõi trực quan, hỗ trợ quan sát tiến trình và mức độ hoàn thành theo từng giai đoạn.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="mt-24 overflow-hidden rounded-[2.5rem] bg-slate-100/90 px-6 py-14 md:px-10">
+        <div class="grid items-start gap-10 md:grid-cols-[0.9fr_1.1fr]">
+          <div class="space-y-4">
+            <h2 class="font-headline text-3xl font-extrabold leading-tight text-slate-900 md:text-4xl">
+              Cảm hứng từ đội ngũ chuyên gia
+            </h2>
+            <p class="max-w-xl leading-8 text-muted">
+              Với hơn 5.000 giờ nghiên cứu xây dựng và phát triển MathLab để cải thiện năng lực toán học cho học sinh THCS & THPT.
+            </p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-2">
+            <article class="ghost-panel rounded-[1.75rem] p-8 shadow-sm">
+              <div class="mb-4 flex text-primary">
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+              </div>
+              <p class="text-base italic leading-8 text-muted">
+                "MathLab giúp em không còn sợ môn Toán nữa. Giao diện rất dễ dùng và các bài giải cực kỳ chi tiết."
+              </p>
+              <div class="mt-6 flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-full bg-primary-soft font-bold text-primary">MH</div>
+                <div>
+                  <p class="font-bold text-slate-900">Minh Hằng</p>
+                  <p class="text-sm text-muted">Học sinh lớp 9</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="ghost-panel rounded-[1.75rem] p-8 shadow-sm">
+              <div class="mb-4 flex text-primary">
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+                <span class="material-symbols-outlined text-base">star</span>
+              </div>
+              <p class="text-base italic leading-8 text-muted">
+                "Công cụ tuyệt vời để giáo viên giao bài tập về nhà và theo dõi năng lực học sinh một cách chính xác."
+              </p>
+              <div class="mt-6 flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-full bg-primary-soft font-bold text-primary">TV</div>
+                <div>
+                  <p class="font-bold text-slate-900">Thầy Văn</p>
+                  <p class="text-sm text-muted">Giáo viên Toán</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <button type="button" class="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-emerald-400 px-6 py-4 text-white shadow-[0_16px_36px_rgba(5,150,105,0.32)] transition hover:scale-105">
+    <span class="material-symbols-outlined text-xl">forum</span>
+    <span class="font-bold tracking-tight">Hỏi MathLab</span>
+  </button>
+
+  <button id="learnMoreBtn" type="button" class="learn-more-action" aria-label="Tìm hiểu thêm">
+    <span class="material-symbols-outlined text-[24px]">keyboard_double_arrow_down</span>
+    <span class="text-sm font-bold">Tìm hiểu thêm</span>
+  </button>
+
+  <footer class="border-t border-slate-200 bg-slate-50/90 py-14">
+    <div class="mx-auto grid max-w-[1580px] gap-10 px-6 md:grid-cols-4 md:px-8">
+      <div>
+        <a href="#" class="font-headline text-2xl font-black text-primary">MathLab</a>
+        <p class="mt-4 text-sm leading-7 text-muted">
+          Nền tảng học tập thông minh hiện đại dành cho học sinh THCS.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-headline text-lg font-bold text-slate-900">Về chúng tôi</h3>
+        <ul class="mt-4 space-y-3 text-sm text-muted">
+          <li>Giới thiệu</li>
+          <li>Đội ngũ chuyên gia</li>
+          <li>Tin tức</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-headline text-lg font-bold text-slate-900">Hỗ trợ</h3>
+        <ul class="mt-4 space-y-3 text-sm text-muted">
+          <li>Điều khoản sử dụng</li>
+          <li>Chính sách bảo mật</li>
+          <li>Hướng dẫn học tập</li>
+          <li>Liên hệ hỗ trợ</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-headline text-lg font-bold text-slate-900">Kết nối</h3>
+        <div class="mt-4 flex gap-3">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+            <span class="material-symbols-outlined">public</span>
+          </div>
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+            <span class="material-symbols-outlined">chat</span>
+          </div>
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary shadow-sm">
+            <span class="material-symbols-outlined">mail</span>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-muted">
+          Contact: Gmail:
+          <a href="mailto:hhdong.1201@gmail.com" class="font-semibold text-primary hover:underline">
+            hhdong.1201@gmail.com
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-[1580px] border-t border-slate-200 px-6 pt-8 text-center text-xs text-muted md:px-8">
+      © 2026 MathLab. Nền tảng học tập thông minh.
+    </div>
+  </footer>
+
+  <script>
+    const roleButtons = document.querySelectorAll('.role-btn');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const registerTabBtn = document.querySelector('.tab-btn[data-tab="register"]');
+    const forms = {
+      login: document.getElementById('loginForm'),
+      register: document.getElementById('registerForm')
+    };
+
+    const statusEl = document.getElementById('status');
+    const toastEl = document.getElementById('toast');
+    const toastTitleEl = document.getElementById('toastTitle');
+    const toastTextEl = document.getElementById('toastText');
+    const onboardingModalEl = document.getElementById('studentOnboardingModal');
+    const onboardingForm = document.getElementById('studentOnboardingForm');
+    const schoolNameInput = document.getElementById('schoolNameInput');
+    const homeroomClassInput = document.getElementById('homeroomClassInput');
+    const onboardingStatusEl = document.getElementById('onboardingStatus');
+    const gradeButtons = document.querySelectorAll('.grade-btn[data-grade]');
+    const API_BASE = window.API_BASE_URL || 'http://127.0.0.1:5000';
+    const tabSwitchButtons = document.querySelectorAll('[data-tab-switch]');
+    const learnMoreBtn = document.getElementById('learnMoreBtn');
+    const learnMoreSection = document.getElementById('learnMoreSection');
+    let currentRole = 'student';
+    let toastTimer;
+    let selectedExamGrade = '';
+
+    if (learnMoreBtn && learnMoreSection) {
+      learnMoreBtn.addEventListener('click', () => {
+        learnMoreSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    async function loginWithBackend(role, username, password) {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role, username, password })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error || 'Đăng nhập thất bại.');
+      }
+      return json.user || null;
+    }
+
+    async function registerWithBackend(payload) {
+      const res = await fetch(`${API_BASE}/api/auth/register`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error || 'Đăng ký thất bại.');
+      }
+      return json.user || null;
+    }
+
+    function setStatus(message, ok = false) {
+      statusEl.textContent = message;
+      statusEl.classList.toggle('ok', ok);
+    }
+
+    function showToast(title, message, kind = 'success') {
+      if (!toastEl) return;
+      window.clearTimeout(toastTimer);
+      toastEl.className = `toast show ${kind}`;
+      toastTitleEl.textContent = title;
+      toastTextEl.textContent = message;
+      toastTimer = window.setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2800);
+    }
+
+    function getStudentOnboardingKey(username, accountStamp = '') {
+      const userKey = (username || '').trim().toLowerCase();
+      const stampKey = (accountStamp || '').trim();
+      return `mathlabStudentOnboarding:${userKey}:${stampKey}`;
+    }
+
+    function clearOnboardingCacheForUsername(username) {
+      const userKey = (username || '').trim().toLowerCase();
+      if (!userKey) return;
+      const legacyKey = `mathlabStudentOnboarding:${userKey}`;
+      localStorage.removeItem(legacyKey);
+      Object.keys(localStorage).forEach((key) => {
+        if (key.startsWith(`mathlabStudentOnboarding:${userKey}:`)) {
+          localStorage.removeItem(key);
+        }
+      });
+    }
+
+    function setOnboardingStatus(message = '') {
+      if (onboardingStatusEl) {
+        onboardingStatusEl.textContent = message;
+      }
+    }
+
+    function selectExamGrade(grade) {
+      selectedExamGrade = grade;
+      gradeButtons.forEach((btn) => {
+        btn.classList.toggle('selected', btn.dataset.grade === grade);
+      });
+      setOnboardingStatus('');
+    }
+
+    async function saveStudentProfile(username, schoolName, homeroomClass, examGrade) {
+      const res = await fetch(`${API_BASE}/api/student-profile/update`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, schoolName, homeroomClass, examGrade })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error || 'Không thể lưu thông tin học sinh.');
+      }
+      return json.profile || {};
+    }
+
+    function finalizeStudentRedirect() {
+      // Dùng replace để tránh quay lại màn hình đăng nhập bằng nút Back.
+      window.location.replace('hocsinh.html');
+    }
+
+    const pendingAutoEnter = sessionStorage.getItem('pendingStudentAutoEnter') === '1';
+    if (pendingAutoEnter && (sessionStorage.getItem('currentRole') || '') === 'student' && (sessionStorage.getItem('currentUsername') || '').trim()) {
+      sessionStorage.removeItem('pendingStudentAutoEnter');
+      finalizeStudentRedirect();
+    }
+
+    function openStudentOnboarding(username) {
+      selectedExamGrade = '';
+      schoolNameInput.value = '';
+      homeroomClassInput.value = '';
+      setOnboardingStatus('');
+      gradeButtons.forEach((btn) => btn.classList.remove('selected'));
+      onboardingModalEl.classList.add('show');
+      onboardingModalEl.dataset.username = username || '';
+    }
+
+    function setRole(role) {
+      currentRole = role;
+      roleButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.role === role));
+      const teacherMode = role === 'teacher';
+      if (registerTabBtn) {
+        registerTabBtn.classList.toggle('disabled', teacherMode);
+        registerTabBtn.disabled = teacherMode;
+        registerTabBtn.setAttribute('aria-disabled', teacherMode ? 'true' : 'false');
+      }
+      tabSwitchButtons.forEach((btn) => {
+        btn.classList.toggle('disabled', teacherMode);
+        btn.setAttribute('aria-disabled', teacherMode ? 'true' : 'false');
+      });
+      if (teacherMode && forms.register.classList.contains('active')) {
+        setTab('login');
+      }
+      setStatus('');
+    }
+
+    function setTab(tab) {
+      tabButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
+      Object.entries(forms).forEach(([key, form]) => {
+        form.classList.toggle('active', key === tab);
+      });
+      setStatus('');
+    }
+
+    roleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setRole(btn.dataset.role));
+    });
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
+    });
+
+    tabSwitchButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (currentRole === 'teacher') {
+          setStatus('Chức năng đăng ký hiện không áp dụng cho giáo viên.');
+          return;
+        }
+        setTab(btn.dataset.tabSwitch);
+      });
+    });
+
+    gradeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (btn.disabled) return;
+        selectExamGrade(btn.dataset.grade);
+      });
+    });
+
+    onboardingForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const username = onboardingModalEl.dataset.username || sessionStorage.getItem('currentUsername') || '';
+      const schoolName = schoolNameInput.value.trim();
+      const homeroomClass = homeroomClassInput.value.trim();
+
+      if (!schoolName || !homeroomClass) {
+        setOnboardingStatus('Vui lòng điền đầy đủ tên trường và lớp sinh hoạt.');
+        return;
+      }
+
+      if (schoolName !== schoolName.toLocaleUpperCase('vi-VN')) {
+        setOnboardingStatus('Tên trường cần được nhập bằng chữ in hoa có dấu.');
+        return;
+      }
+
+      if (!selectedExamGrade) {
+        setOnboardingStatus('Vui lòng chọn lớp kiểm tra.');
+        return;
+      }
+
+      const onboardingPayload = {
+        schoolName,
+        homeroomClass,
+        examGrade: selectedExamGrade,
+        completedAt: new Date().toISOString()
+      };
+
+      try {
+        if (!username) {
+          throw new Error('Không xác định được tài khoản học sinh. Vui lòng đăng nhập lại.');
+        }
+        await saveStudentProfile(username, schoolName, homeroomClass, selectedExamGrade);
+        sessionStorage.setItem('currentUsername', username);
+        sessionStorage.setItem('currentRole', 'student');
+        const accountStamp = sessionStorage.getItem('currentAccountStamp') || '';
+        try {
+          localStorage.setItem(getStudentOnboardingKey(username, accountStamp), JSON.stringify(onboardingPayload));
+        } catch (_) {
+          // Không chặn luồng vào hệ thống nếu localStorage tạm thời lỗi.
+        }
+        sessionStorage.setItem('studentSchoolName', schoolName);
+        sessionStorage.setItem('studentHomeroomClass', homeroomClass);
+        sessionStorage.setItem('studentExamGrade', selectedExamGrade);
+        sessionStorage.setItem('pendingStudentAutoEnter', '1');
+        onboardingModalEl.classList.remove('show');
+        showToast('Thiết lập hoàn tất', 'Đang chuyển đến trang chọn đề.');
+        finalizeStudentRedirect();
+      } catch (error) {
+        setOnboardingStatus(error.message || 'Không thể lưu thông tin học sinh.');
+      }
+    });
+
+    forms.login.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const user = document.getElementById('loginUser').value.trim();
+      const pass = document.getElementById('loginPass').value.trim();
+      if (!user || !pass) {
+        setStatus('Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.');
+        return;
+      }
+
+      let loggedInUser;
+      try {
+        loggedInUser = await loginWithBackend(currentRole, user, pass);
+      } catch (error) {
+        setStatus(error.message || 'Không kết nối được backend đăng nhập.');
+        return;
+      }
+
+      setStatus('Đăng nhập thành công. Đang chuyển trang...', true);
+      sessionStorage.setItem('currentUsername', loggedInUser?.username || user);
+      sessionStorage.setItem('currentRole', currentRole);
+      sessionStorage.setItem('currentFullName', loggedInUser?.fullName || '');
+      sessionStorage.setItem('currentAccountStamp', loggedInUser?.createdAt || '');
+      setTimeout(() => {
+        if (currentRole === 'teacher') {
+          window.location.href = 'giaovien.html';
+          return;
+        }
+
+        const resolvedUsername = loggedInUser?.username || user;
+        const accountStamp = String(loggedInUser?.createdAt || '').trim();
+        const backendSchoolName = String(loggedInUser?.schoolName || '').trim();
+        const backendHomeroomClass = String(loggedInUser?.homeroomClass || '').trim();
+        const backendExamGrade = String(loggedInUser?.examGrade || '').trim();
+        const hasBackendProfile = !!(backendSchoolName && backendHomeroomClass && backendExamGrade);
+
+        if (!hasBackendProfile) {
+          clearOnboardingCacheForUsername(resolvedUsername);
+          sessionStorage.removeItem('studentSchoolName');
+          sessionStorage.removeItem('studentHomeroomClass');
+          sessionStorage.removeItem('studentExamGrade');
+          openStudentOnboarding(resolvedUsername);
+          return;
+        }
+
+        sessionStorage.setItem('studentSchoolName', backendSchoolName);
+        sessionStorage.setItem('studentHomeroomClass', backendHomeroomClass);
+        sessionStorage.setItem('studentExamGrade', backendExamGrade);
+        finalizeStudentRedirect();
+      }, 450);
+    });
+
+    forms.register.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (currentRole !== 'student') {
+        setStatus('Chức năng đăng ký ở đây áp dụng cho học sinh.');
+        return;
+      }
+
+      const fullName = document.getElementById('regName').value.trim();
+      const username = document.getElementById('regUser').value.trim();
+      const password = document.getElementById('regPass').value.trim();
+      const passwordConfirm = document.getElementById('regPassConfirm').value.trim();
+
+      if (username.length < 3) {
+        setStatus('Tên đăng nhập phải từ 3 ký tự trở lên.');
+        return;
+      }
+      if (password.length < 4) {
+        setStatus('Mật khẩu phải từ 4 ký tự trở lên.');
+        return;
+      }
+      if (password !== passwordConfirm) {
+        setStatus('Mật khẩu nhập lại không khớp.');
+        return;
+      }
+
+      try {
+        await registerWithBackend({
+          role: currentRole,
+          fullName,
+          username,
+          password
+        });
+      } catch (error) {
+        setStatus(error.message || 'Không kết nối được backend đăng ký.');
+        return;
+      }
+
+      forms.register.reset();
+      setTab('login');
+      const loginUserEl = document.getElementById('loginUser');
+      const loginPassEl = document.getElementById('loginPass');
+      if (loginUserEl) loginUserEl.value = username;
+      if (loginPassEl) loginPassEl.value = password;
+      showToast('Đăng ký thành công', 'Vui lòng đăng nhập lần đầu để nhập thông tin ban đầu.');
+      setStatus('Đăng ký thành công. Thẻ nhập thông tin lần đầu sẽ mở khi bạn đăng nhập lần đầu.', true);
+    });
+  </script>
+</body>
+</html>
+
+

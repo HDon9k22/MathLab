@@ -1,0 +1,408 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tài khoản giáo viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --ink: #191c1e;
+      --muted: #5f6472;
+      --line: #d9deea;
+      --primary: #003fb1;
+      --primary-strong: #1a56db;
+      --secondary: #006d36;
+      --accent: #0a9396;
+      --bg: #f7f9fb;
+      --card: rgba(255, 255, 255, 0.9);
+      --ok: #0d8b5a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(109, 254, 156, 0.12) 0%, transparent 28%),
+        radial-gradient(circle at 88% 2%, rgba(26, 86, 219, 0.1) 0%, transparent 24%),
+        linear-gradient(180deg, #f7f9fb 0%, #eef2f6 100%);
+      min-height: 100vh;
+      padding: 14px;
+    }
+
+    .wrap {
+      width: min(1580px, calc(100vw - 28px));
+      max-width: 1580px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(25, 28, 30, 0.08);
+      backdrop-filter: blur(8px);
+      padding: 16px;
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .head h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    }
+
+    .head p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input, button {
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      padding: 9px 11px;
+    }
+
+    input { min-width: 170px; }
+
+    button {
+      border: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-alt { background: linear-gradient(135deg, #0a9396, #005f73); }
+    .btn-soft { background: linear-gradient(135deg, var(--secondary), #0a7d42); }
+
+    .status {
+      min-height: 22px;
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .status.ok { color: var(--ok); }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 10px 8px;
+      text-align: left;
+      vertical-align: middle;
+      font-size: .92rem;
+    }
+
+    th {
+      background: #eef3fb;
+      color: #46536e;
+      font-weight: 700;
+    }
+
+    td input {
+      width: 100%;
+      min-width: 130px;
+    }
+
+    .cell-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini {
+      padding: 7px 10px;
+      font-size: .82rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="panel head">
+      <div>
+        <h1>Tài khoản giáo viên - Quản lý tài khoản giáo viên</h1>
+        <p>Xem và chỉnh sửa trực tiếp tài khoản giáo viên. Tài khoản mặc định: <strong>admin / admin</strong>.</p>
+      </div>
+      <div class="row">
+        <a href="giaovien.html"><button type="button" class="btn-soft">Quay lại trang giáo viên</button></a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row">
+        <input id="searchInput" type="text" placeholder="Tìm tên đăng nhập..." />
+        <input id="newFullName" type="text" placeholder="Họ tên giáo viên" />
+        <input id="newUsername" type="text" placeholder="Tên đăng nhập mới" />
+        <input id="newPassword" type="text" placeholder="Mật khẩu mới" />
+        <button id="addBtn" type="button">Thêm tài khoản</button>
+      </div>
+      <div id="status" class="status">Đang tải dữ liệu từ file Excel...</div>
+    </section>
+
+    <section class="panel table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px;">STT</th>
+            <th>Họ tên</th>
+            <th>Tên đăng nhập</th>
+            <th>Mật khẩu</th>
+            <th style="width:160px;">Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="accountsBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const API_BASE = window.API_BASE_URL || 'http://127.0.0.1:5000';
+    const accountsBody = document.getElementById('accountsBody');
+    const statusEl = document.getElementById('status');
+    const searchInput = document.getElementById('searchInput');
+    const newFullNameEl = document.getElementById('newFullName');
+    const newUsernameEl = document.getElementById('newUsername');
+    const newPasswordEl = document.getElementById('newPassword');
+    const addBtn = document.getElementById('addBtn');
+    const state = { accounts: [] };
+
+    function setStatus(text, ok = false) {
+      statusEl.textContent = text;
+      statusEl.classList.toggle('ok', ok);
+    }
+
+    function ensureDefaultAccount(accounts) {
+      if (!accounts.some((a) => String(a.username || '').toLowerCase() === 'admin')) {
+        accounts.unshift({ fullName: 'Giáo viên mặc định', username: 'admin', password: 'admin' });
+      }
+      return accounts;
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function arrayBufferToBase64(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const chunk = 0x8000;
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function buildWorkbook(accounts) {
+      const rows = [
+        ['Họ tên', 'Tên đăng nhập', 'Mật khẩu'],
+        ...accounts.map((a) => [a.fullName || 'Giáo viên', a.username || '', a.password || ''])
+      ];
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Accounts_GV');
+      return wb;
+    }
+
+    async function saveToExcelFile() {
+      const workbook = buildWorkbook(state.accounts);
+      const fileData = XLSX.write(workbook, { type: 'array', bookType: 'xlsx' });
+      const fileBase64 = arrayBufferToBase64(fileData);
+
+      const res = await fetch(`${API_BASE}/api/gv-accounts/save`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ fileBase64 })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error || 'Không lưu được file accounts_GV.xlsx');
+      }
+      return json;
+    }
+
+    async function loadFromExcelFile() {
+      const res = await fetch(`${API_BASE}/api/gv-accounts`);
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error || 'Không tải được danh sách tài khoản giáo viên.');
+      }
+      state.accounts = ensureDefaultAccount(Array.isArray(json.accounts) ? json.accounts : []);
+      setStatus(`Đã nạp dữ liệu từ ${json.fileName || 'accounts_GV.xlsx'}.`, true);
+      renderAccounts();
+    }
+
+    function renderAccounts() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const filtered = state.accounts.filter((a) => {
+        const user = String(a.username || '').toLowerCase();
+        const name = String(a.fullName || '').toLowerCase();
+        return !keyword || user.includes(keyword) || name.includes(keyword);
+      });
+
+      accountsBody.innerHTML = filtered.map((item, idx) => `
+        <tr data-origin-user="${escapeHtml(item.username)}">
+          <td>${idx + 1}</td>
+          <td><input class="fullNameInput" type="text" value="${escapeHtml(item.fullName)}" /></td>
+          <td><input class="usernameInput" type="text" value="${escapeHtml(item.username)}" /></td>
+          <td><input class="passwordInput" type="text" value="${escapeHtml(item.password)}" /></td>
+          <td>
+            <div class="cell-actions">
+              <button class="mini saveRowBtn" type="button">Lưu</button>
+              <button class="mini btn-alt deleteRowBtn" type="button">Xóa</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      if (!filtered.length) {
+        accountsBody.innerHTML = '<tr><td colspan="5">Không tìm thấy tài khoản phù hợp.</td></tr>';
+      }
+    }
+
+    async function updateRow(row) {
+      const oldUsername = row.dataset.originUser;
+      const fullName = row.querySelector('.fullNameInput').value.trim();
+      const username = row.querySelector('.usernameInput').value.trim();
+      const password = row.querySelector('.passwordInput').value.trim();
+      if (!username || !password) {
+        setStatus('Tên đăng nhập và mật khẩu không được để trống.');
+        return;
+      }
+
+      const index = state.accounts.findIndex((a) => String(a.username || '').toLowerCase() === oldUsername.toLowerCase());
+      if (index < 0) {
+        setStatus('Không tìm thấy tài khoản cần cập nhật.');
+        return;
+      }
+
+      const duplicated = state.accounts.some((a, i) => i !== index && String(a.username || '').toLowerCase() === username.toLowerCase());
+      if (duplicated) {
+        setStatus('Tên đăng nhập đã tồn tại.');
+        return;
+      }
+
+      const backup = [...state.accounts];
+      state.accounts[index] = { fullName: fullName || 'Giáo viên', username, password };
+      try {
+        await saveToExcelFile();
+        setStatus(`Đã cập nhật tài khoản ${username} vào file Excel.`, true);
+      } catch (error) {
+        state.accounts = backup;
+        setStatus(error.message || 'Lưu thất bại.');
+      }
+      renderAccounts();
+    }
+
+    async function deleteRow(row) {
+      const oldUsername = row.dataset.originUser;
+      const target = state.accounts.find((a) => String(a.username || '').toLowerCase() === oldUsername.toLowerCase());
+      if (!target) {
+        setStatus('Không tìm thấy tài khoản cần xóa.');
+        return;
+      }
+      if (String(target.username || '').toLowerCase() === 'admin') {
+        setStatus('Không xóa tài khoản mặc định admin.');
+        return;
+      }
+
+      const backup = [...state.accounts];
+      state.accounts = state.accounts.filter((a) => String(a.username || '').toLowerCase() !== oldUsername.toLowerCase());
+      try {
+        await saveToExcelFile();
+        setStatus(`Đã xóa tài khoản ${target.username} trong file Excel.`, true);
+      } catch (error) {
+        state.accounts = backup;
+        setStatus(error.message || 'Xóa thất bại.');
+      }
+      renderAccounts();
+    }
+
+    accountsBody.addEventListener('click', async (event) => {
+      const btn = event.target.closest('button');
+      if (!btn) return;
+      const row = btn.closest('tr');
+      if (!row) return;
+      if (btn.classList.contains('saveRowBtn')) await updateRow(row);
+      if (btn.classList.contains('deleteRowBtn')) await deleteRow(row);
+    });
+
+    addBtn.addEventListener('click', async () => {
+      const fullName = newFullNameEl.value.trim();
+      const username = newUsernameEl.value.trim();
+      const password = newPasswordEl.value.trim();
+      if (username.length < 3) {
+        setStatus('Tên đăng nhập mới phải từ 3 ký tự trở lên.');
+        return;
+      }
+      if (password.length < 4) {
+        setStatus('Mật khẩu mới phải từ 4 ký tự trở lên.');
+        return;
+      }
+
+      const existed = state.accounts.some((a) => String(a.username || '').toLowerCase() === username.toLowerCase());
+      if (existed) {
+        setStatus('Tên đăng nhập đã tồn tại.');
+        return;
+      }
+
+      const backup = [...state.accounts];
+      state.accounts.push({ fullName: fullName || 'Giáo viên', username, password });
+      try {
+        await saveToExcelFile();
+        newFullNameEl.value = '';
+        newUsernameEl.value = '';
+        newPasswordEl.value = '';
+        setStatus(`Đã thêm tài khoản ${username} vào file Excel.`, true);
+      } catch (error) {
+        state.accounts = backup;
+        setStatus(error.message || 'Thêm tài khoản thất bại.');
+      }
+      renderAccounts();
+    });
+
+    searchInput.addEventListener('input', renderAccounts);
+    loadFromExcelFile().catch((err) => {
+      setStatus(err.message || 'Không thể tải dữ liệu ban đầu.');
+    });
+  </script>
+</body>
+</html>
+

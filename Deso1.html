@@ -1,0 +1,2307 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề số 1</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] },
+      options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#003fb1",
+            "primary-strong": "#1a56db",
+            secondary: "#006d36",
+            "secondary-soft": "#6dfe9c",
+            surface: "#f7f9fb",
+            "surface-low": "#f2f4f6",
+            "surface-card": "#ffffff",
+            ink: "#191c1e",
+            muted: "#5f6472",
+            line: "#d9deea",
+            outline: "#737686"
+          },
+          fontFamily: {
+            headline: ["Manrope", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            atmosphere: "0 20px 40px rgba(25, 28, 30, 0.06)",
+            float: "0 18px 42px rgba(20, 40, 66, 0.18)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-1: #f7f9fb;
+      --bg-2: #eef2f6;
+      --ink: #191c1e;
+      --muted: #5f6472;
+      --line: #d9deea;
+      --card: #ffffff;
+      --primary: #003fb1;
+      --primary-2: #1a56db;
+      --secondary: #006d36;
+      --secondary-soft: #6dfe9c;
+      --accent: #ee9b00;
+      --shadow: 0 20px 40px rgba(25, 28, 30, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 450, "GRAD" 0, "opsz" 24;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(109, 254, 156, 0.12) 0%, transparent 28%),
+        radial-gradient(circle at 88% 2%, rgba(26, 86, 219, 0.1) 0%, transparent 24%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    }
+
+    .bg-geometric {
+      background-image: radial-gradient(circle at 2px 2px, rgba(0, 109, 54, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    .topnav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .topnav-inner {
+      max-width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-name,
+    h1,
+    .side-title,
+    .meta-tag {
+      font-family: "Manrope", sans-serif;
+    }
+
+    .brand-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+
+    .brand-copy {
+      display: none;
+      max-width: 320px;
+      font-size: 10px;
+      line-height: 1.4;
+      color: #737686;
+    }
+
+    .topnav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .topnav-links .active {
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom: 2px solid var(--secondary);
+      padding-bottom: 4px;
+    }
+
+    .nav-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-left: 12px;
+      border-left: 1px solid rgba(217, 222, 234, 0.9);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .exam-shell {
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 96px 24px 22px;
+      width: 100%;
+      flex: 1 0 auto;
+      display: grid;
+      grid-template-columns: minmax(220px, 240px) minmax(0, 1fr) minmax(320px, 380px);
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .side-panel {
+      width: auto;
+      position: sticky;
+      top: 96px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border: 1px solid rgba(217, 222, 234, 0.7);
+      backdrop-filter: blur(12px);
+    }
+
+    .hint-panel {
+      width: auto;
+      position: sticky;
+      top: 96px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border: 1px solid rgba(217, 222, 234, 0.7);
+      backdrop-filter: blur(12px);
+    }
+    .hint-panel-title {
+      margin: 0 0 16px;
+      text-align: center;
+      font-size: clamp(1.05rem, 1.7vw, 1.25rem);
+      font-weight: 800;
+      color: #4b5563;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      line-height: 1.4;
+      background: transparent;
+      border: none;
+      padding: 0;
+      display: block;
+    }
+
+    .timer-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 22px 16px;
+      border-radius: 20px;
+      background: rgba(0, 109, 54, 0.05);
+      border: 1px solid rgba(0, 109, 54, 0.12);
+      text-align: center;
+    }
+
+    .wrap {
+      width: 100%;
+      min-width: 0;
+      margin: 0;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+      min-height: 500px;
+      backdrop-filter: blur(16px);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: #737686;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 28px;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 680px;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(109, 254, 156, 0.2);
+      color: var(--secondary);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+      line-height: 1.2;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+    }
+
+    .exam-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.7;
+    }
+
+    #timer {
+      font-size: 2.45rem;
+      font-weight: 800;
+      color: var(--secondary);
+      font-family: "Manrope", sans-serif;
+      letter-spacing: 2px;
+    }
+
+    #timer-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #737686;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      text-align: center;
+      display: none;
+    }
+
+    .timer-status-clone {
+      display: none;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #eef2f6;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+      border: 1px solid rgba(217, 222, 234, 0.9);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(25, 28, 30, 0.08);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal.show {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 40px 30px;
+      text-align: center;
+      max-width: 400px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    .modal-content h2 {
+      margin: 0 0 15px 0;
+      color: var(--primary);
+      font-size: 1.8rem;
+    }
+
+    .modal-content p {
+      margin: 0 0 30px 0;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    .modal-content .highlight {
+      color: #ee5733;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .modal-btn {
+      background: linear-gradient(135deg, var(--primary-2), var(--primary));
+      color: #fff;
+      border: none;
+      padding: 12px 40px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 147, 150, 0.3);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .content {
+      background: #f2f4f6;
+      border: none;
+      border-left: 4px solid var(--secondary);
+      border-radius: 24px;
+      padding: 36px;
+      line-height: 1.9;
+      font-size: 1.08rem;
+      color: var(--ink);
+      min-height: 320px;
+      max-height: 620px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: "Inter", sans-serif;
+    }
+
+    .exam-content-shell {
+      position: relative;
+    }
+
+    .exam-content-shell.is-locked .content {
+      filter: blur(5px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .exam-content-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.44);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .exam-content-overlay.hidden {
+      display: none;
+    }
+
+    .start-exam-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary-2), var(--primary));
+      box-shadow: 0 10px 24px rgba(26, 86, 219, 0.32);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .start-exam-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(26, 86, 219, 0.36);
+    }
+
+    .loading {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      padding: 30px;
+    }
+
+    .error {
+      background: #fee;
+      border: 1px solid #f88;
+      border-radius: 8px;
+      padding: 20px;
+      color: #c33;
+      margin-top: 20px;
+    }
+
+    .chat-toggle {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #0b6e4f, #2f9e44);
+      box-shadow: 0 10px 24px rgba(10, 90, 60, 0.28);
+    }
+
+    .chatbox {
+      position: fixed;
+      right: 20px;
+      bottom: 74px;
+      width: min(360px, calc(100vw - 28px));
+      height: 460px;
+      z-index: 998;
+      border: 1px solid #cfe4da;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 18px 42px rgba(20, 40, 66, 0.2);
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+
+    .chatbox.hidden { display: none; }
+
+    .chat-head {
+      padding: 12px 14px;
+      background: linear-gradient(135deg, #0f766e, #0b6e4f);
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .chat-messages {
+      padding: 12px;
+      overflow: auto;
+      background: #f6fbf8;
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+
+    .msg {
+      max-width: 85%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .msg.user {
+      justify-self: end;
+      background: #d9f6e8;
+      border: 1px solid #b6e8d0;
+    }
+
+    .msg.bot {
+      justify-self: start;
+      background: #ffffff;
+      border: 1px solid #e1ece6;
+    }
+
+    .chat-form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding: 10px;
+      border-top: 1px solid #e5ece8;
+      background: #fff;
+    }
+
+    .chat-form input {
+      min-width: 0;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+
+    .chat-form button {
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      background: #0b6e4f;
+      padding: 0 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .action-buttons {
+      display: none;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .action-buttons.show {
+      display: flex;
+    }
+
+    .action-btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    .action-btn.start {
+      background: linear-gradient(135deg, var(--secondary), var(--secondary-soft));
+      color: #fff;
+    }
+
+    .action-btn.start:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(10, 147, 150, 0.3);
+    }
+
+    .color-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 0;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .hint-section {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 0;
+    }
+
+    .hint-preview-close.attention {
+      animation: closePulse 0.7s ease-in-out 3;
+      background: #ef4444;
+      color: #fff;
+      box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.2);
+    }
+
+    @keyframes closePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    .hint-legend {
+      background: #f0f8f5;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 15px 20px;
+      width: 100%;
+    }
+    .hint-legend h3 {
+      margin: 0 auto 14px;
+      width: 100%;
+      max-width: 320px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(26, 86, 219, 0.2);
+      background: linear-gradient(135deg, rgba(109, 254, 156, 0.22), rgba(26, 86, 219, 0.08));
+      font-size: 0.95rem;
+      line-height: 1.5;
+      font-weight: 800;
+      color: var(--primary);
+      text-align: center;
+      text-wrap: balance;
+      white-space: normal;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .legend-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .legend-item span {
+      display: block;
+      margin-top: -1px;
+    }
+
+    .legend-item strong {
+      font-weight: 800;
+    }
+
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-color.green {
+      background: #2d8cff;
+    }
+
+    .legend-color.yellow {
+      background: #1fbf75;
+    }
+
+    .legend-color.orange {
+      background: #ff9f1a;
+    }
+
+    .legend-color.red {
+      background: #d62839;
+    }
+
+    .color-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: none;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .color-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .color-btn.green {
+      background: linear-gradient(135deg, #60a5fa, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.28);
+    }
+
+    .color-btn.yellow {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.28);
+    }
+
+    .color-btn.orange {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.28);
+    }
+
+    .color-btn.red {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(185, 28, 28, 0.32);
+    }
+
+    .color-btn:disabled {
+      background: #ccc !important;
+      color: #999 !important;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .color-btn:disabled:hover {
+      transform: none;
+    }
+
+    .hint-preview {
+      flex: 1 1 320px;
+      min-height: 0;
+      position: relative;
+      background: linear-gradient(180deg, #f7fffb, #edf8f2);
+      border: 1px solid #cfe4da;
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 24px rgba(20, 40, 66, 0.08);
+      white-space: pre-wrap;
+      line-height: 1.6;
+      color: var(--ink);
+      display: none;
+      margin: 12px 0;
+      scroll-margin-top: 120px;
+    }
+
+    .hint-preview.show {
+      display: block;
+    }
+
+    .hint-preview.loading {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .hint-preview.error {
+      background: #fff5f5;
+      border-color: #f0b7b7;
+      color: #b42318;
+    }
+
+    .hint-preview-title {
+      display: block;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1rem;
+      display: none !important;
+    }
+
+    .hint-preview-head {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin: 0;
+    }
+
+    .hint-preview-head.no-title {
+      justify-content: flex-end;
+    }
+
+    .hint-preview-close {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 999px;
+      background: #d7efe4;
+      color: #0b6e4f;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .hint-preview-close:hover {
+      background: #c4e8d8;
+    }
+
+    .hint-preview-body {
+      white-space: pre-wrap;
+      padding-top: 2px;
+      padding-right: 42px;
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: #1f2937;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .hint-preview-body p {
+      margin: 0 0 0.34rem 0;
+    }
+
+    .hint-preview-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hint-preview-body h1,
+    .hint-preview-body h2,
+    .hint-preview-body h3,
+    .hint-preview-body h4 {
+      margin: 0.18rem 0 0.35rem;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+
+    .hint-preview-body h1 { font-size: 1.08rem; }
+    .hint-preview-body h2 { font-size: 1.03rem; }
+    .hint-preview-body h3 { font-size: 1rem; }
+    .hint-preview-body h4 { font-size: 0.98rem; }
+
+    .hint-preview-body ul,
+    .hint-preview-body ol {
+      margin: 0.2rem 0 0.4rem 0.95rem;
+      padding: 0;
+    }
+
+    .hint-preview-body li {
+      margin: 0.1rem 0;
+    }
+
+    .hint3-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hint3-option-card {
+      border: 1px solid #cfe4da;
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .hint3-option-card:hover {
+      transform: translateY(-1px);
+      border-color: #7cc2a6;
+      box-shadow: 0 8px 16px rgba(10, 90, 60, 0.12);
+    }
+
+    .hint3-option-card.selected {
+      border-color: #0b6e4f;
+      background: #edf8f2;
+      box-shadow: 0 0 0 2px rgba(11, 110, 79, 0.12);
+    }
+
+    .hint3-option-card:disabled {
+      opacity: 0.62;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .hint3-feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #cfe4da;
+      background: #f7fffb;
+      animation: hintFadeIn 0.22s ease;
+    }
+
+    .hint3-feedback.loading {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .hint3-actions {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .hint3-reset-btn {
+      border: 1px solid #b8dfcf;
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #0b6e4f;
+      cursor: pointer;
+    }
+
+    .hint3-reset-btn:hover {
+      background: #edf8f2;
+    }
+
+    @keyframes hintFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .notification {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-top: 20px;
+      color: #856404;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .notification.show {
+      display: block;
+      animation: slideIn 0.3s ease;
+    }
+
+    .submission-modal {
+      display: none;
+      position: fixed;
+      z-index: 1001;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .submission-modal.show {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .submission-content {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 30px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      animation: slideUp 0.3s ease;
+    }
+
+    .submission-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid var(--line);
+    }
+
+    .submission-header h2 {
+      margin: 0;
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .submission-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .submission-close:hover {
+      color: var(--ink);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .form-group textarea {
+      width: 100%;
+      min-height: 75px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      resize: vertical;
+    }
+
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-2);
+      box-shadow: 0 0 0 3px rgba(10, 147, 150, 0.1);
+    }
+
+    .file-upload-area {
+      border: 2px dashed var(--primary-2);
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #f0f8f5;
+    }
+
+    .file-upload-area:hover {
+      background: #e8f4f2;
+      border-color: var(--primary);
+    }
+
+    .file-upload-area.drag-over {
+      background: #d9edea;
+      border-color: var(--primary);
+    }
+
+    .file-upload-area input[type="file"] {
+      display: none;
+    }
+
+    .upload-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .upload-text {
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .upload-hint {
+      font-size: 0.85rem;
+      color: #999;
+    }
+
+    .file-list {
+      margin-top: 15px;
+    }
+
+    .file-item {
+      background: #f9fafb;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .file-item-name {
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+
+    .file-item-remove {
+      background: none;
+      border: none;
+      color: #e63946;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .submission-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 25px;
+    }
+
+    .btn-submit {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--primary-2), var(--primary));
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(10, 147, 150, 0.3);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+      filter: grayscale(0.2);
+    }
+
+    .btn-cancel {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-cancel:hover {
+      border-color: var(--primary-2);
+      color: var(--primary-2);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .footer {
+      border-top: 1px solid rgba(217, 222, 234, 0.7);
+      background: rgba(248, 250, 252, 0.7);
+      padding: 48px 32px;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      max-width: 1580px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-brand {
+      font-family: "Manrope", sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .footer-copy,
+    .footer-links {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .topnav-inner {
+        padding: 0 16px;
+      }
+
+      .topnav-links,
+      .brand-copy,
+      .nav-user span:first-child {
+        display: none;
+      }
+
+      .exam-shell {
+        grid-template-columns: 1fr;
+        padding: 88px 16px 28px;
+        gap: 20px;
+      }
+
+      .side-panel {
+        width: 100%;
+        position: static;
+      }
+
+      .hint-panel {
+        width: 100%;
+        position: static;
+      }
+
+      .wrap {
+        padding: 24px 18px;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      h1 { font-size: 1.8rem; }
+
+      .content {
+        padding: 15px;
+        font-size: 0.95rem;
+      }
+
+      #timer { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body class="bg-geometric">
+  <!-- Modal được loại bỏ -->
+
+  <nav class="fixed inset-x-0 top-0 z-40 h-20 border-b border-white/70 bg-white/82 backdrop-blur-xl">
+    <div class="mx-auto flex h-full w-full max-w-[1580px] items-center justify-between px-5 md:px-8">
+      <div class="flex items-center gap-4">
+        <a id="topbarHomeLink" href="hocsinh.html" class="font-headline text-3xl font-extrabold tracking-tight text-primary transition hover:opacity-80 lg:text-[2.05rem]">MathLab</a>
+        <div class="hidden h-8 w-px bg-line/80 lg:block"></div>
+        <span class="hidden text-[11px] leading-[1.25] text-outline lg:block">
+          <span class="whitespace-nowrap">(C) Nguyễn Viết Duy Bảo - Hoàng Hữu Đông</span><br>
+          <span class="whitespace-nowrap">Lê Bùi Quỳnh Chi - Nguyễn Thị Ly Nơ - Dương Khánh Huyền</span>
+        </span>
+      </div>
+      <div class="hidden items-center gap-5 md:ml-auto md:flex lg:gap-6">
+        <span class="whitespace-nowrap text-sm font-medium text-muted lg:text-base">Bảng tin</span>
+        <span class="whitespace-nowrap border-b-2 border-secondary pb-1 text-sm font-bold text-primary lg:text-base">Đề thi</span>
+        <span class="whitespace-nowrap text-sm font-medium text-muted lg:text-base">Phân tích kết quả</span>
+        <span class="whitespace-nowrap text-sm font-medium text-muted lg:text-base">Sổ tay học tập</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" class="rounded-full p-2.5 text-muted transition hover:bg-surface-low hover:text-primary">
+          <span class="material-symbols-outlined text-[30px]">notifications</span>
+        </button>
+        <div class="hidden items-center gap-2 border-l border-line pl-3 sm:flex">
+          <span id="navStudentName" class="max-w-[220px] truncate text-base font-semibold text-ink lg:text-lg">Học sinh</span>
+          <span class="material-symbols-outlined text-[30px] text-primary" style="font-variation-settings:'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;">account_circle</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="exam-shell">
+    <aside class="side-panel">
+      <h3 class="side-title">Thời gian</h3>
+      <div class="timer-card">
+        <span class="material-symbols-outlined" style="font-size:44px;color:var(--secondary);">timer</span>
+        <div id="timer">15:00</div>
+        <div id="timer-status">THỜI GIAN LÀM BÀI</div>
+      </div>
+    </aside>
+
+    <section class="wrap">
+    <div class="breadcrumb">
+      <span>Đề thi</span>
+      <span class="material-symbols-outlined" style="font-size:16px;">chevron_right</span>
+      <span style="color:var(--primary);font-weight:700;">Đề số 1</span>
+    </div>
+    <div class="header">
+      <div class="header-left">
+        <div class="meta-tag">
+          <span style="width:8px;height:8px;border-radius:999px;background:var(--secondary);display:inline-block;"></span>
+          Đề kiểm tra năng lực
+        </div>
+      </div>
+    </div>
+
+    <div id="examContentShell" class="exam-content-shell is-locked">
+      <div id="examContentOverlay" class="exam-content-overlay">
+        <button id="startExamBtn" type="button" class="start-exam-btn">Bắt đầu làm bài</button>
+      </div>
+      <div id="content" class="content">
+        <div class="loading">Đang tải nội dung...</div>
+      </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <div id="firstPhaseNotification" class="notification" style="background: #e3f2fd; border-color: #2196f3; color: #1565c0; display: none; font-size: 1.1rem;">
+      <strong>📚</strong> Đọc đề trên màn hình và thực hiện bài làm trên trang giấy.
+    </div>
+
+    <div id="helpPhaseNotification" class="notification" style="background: #fff7d6; border-color: #facc15; color: #8a6d00; display: none; font-size: 1.1rem;">
+      <strong>💡 Em có thể dùng trợ giúp sau khi hết thời gian tự lực</strong>
+    </div>
+
+    <aside id="hintPreview" class="hint-preview" aria-live="polite">
+      <div class="hint-preview-head">
+        <span class="hint-preview-title"></span>
+        <button id="hintPreviewCloseBtn" class="hint-preview-close" type="button" aria-label="Dong goi y">X</button>
+      </div>
+      <div class="hint-preview-body"></div>
+    </aside>
+
+    <div class="action-buttons" id="actionButtons">
+      <button class="action-btn submit" id="submitBtn" style="display: none; background: linear-gradient(135deg, #0a9396, #005f73);">📝 Nộp bài</button>
+    </div>
+
+    </section>
+    <aside class="hint-panel">
+      <h3 class="side-title hint-panel-title">Kích hoạt sự trợ giúp của AI</h3>
+      <div class="hint-section">
+        <div class="color-buttons" id="colorButtons">
+          <button class="color-btn green" title="Nút 1" data-hint-id="1" disabled>Nút 1</button>
+          <button class="color-btn yellow" title="Nút 2" disabled>Nút 2</button>
+          <button class="color-btn orange" title="Nút 3" disabled>Nút 3</button>
+          <button class="color-btn red" title="Nút 4" disabled>Nút 4</button>
+        </div>
+        <div class="hint-legend">
+          <h3>Mức trợ giúp của AI tăng dần từ Nút 1 đến 4.</h3>
+          <div class="legend-item">
+            <div class="legend-color green"></div>
+            <span><strong>AI cung cấp gợi ý ban đầu</strong><br>- Dùng khi em đã có một vài ý tưởng nhưng chưa chắc chắn.</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color yellow"></div>
+            <span><strong>AI gợi mở hướng làm bài</strong><br>- Dùng khi em cần tư vấn về hướng giải.</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color orange"></div>
+            <span><strong>AI hướng dẫn kĩ từng bước</strong><br>- Dùng khi em cần được hướng dẫn chi tiết.</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color red"></div>
+            <span><strong>AI cung cấp lời giải</strong><br>- Dùng khi em hoàn toàn không có manh mối nào và cần xem lời giải</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <button id="chatToggleBtn" class="fixed bottom-8 right-8 z-50 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-primary to-emerald-400 px-6 py-4 text-sm font-bold tracking-tight text-white shadow-float transition duration-300 hover:scale-105" type="button">
+    <span class="material-symbols-outlined text-xl">forum</span>
+    <span>Hỏi MathLab</span>
+  </button>
+  
+  <div id="submissionModal" class="submission-modal">
+    <div class="submission-content">
+      <div class="submission-header">
+        <h2>📝 Nộp bài làm</h2>
+        <button class="submission-close" id="submissionCloseBtn">&times;</button>
+      </div>
+
+      <form id="submissionForm">
+        <div class="form-group">
+          <label for="answerText">Cảm nhận của em về bài toán:</label>
+          <textarea id="answerText" placeholder="Nhập vào ô này" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Tải file bài làm (PDF, ảnh, Word, v.v.)</label>
+          <div class="file-upload-area" id="fileUploadArea">
+            <div class="upload-icon">📤</div>
+            <div class="upload-text">Nhấp để chọn hoặc kéo thả file vào đây</div>
+            <div class="upload-hint">PDF, JPG, PNG, DOCX, DOC (Tối đa 10MB)</div>
+            <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.ppt,.pptx" multiple>
+          </div>
+          <div class="file-list" id="fileList"></div>
+        </div>
+
+        <div class="submission-actions">
+          <button type="submit" class="btn-submit" id="submissionSubmitBtn">Nộp bài</button>
+          <button type="button" class="btn-cancel" id="submissionCancelBtn">Hủy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section id="chatbox" class="fixed bottom-28 right-5 z-50 hidden h-[470px] w-[min(380px,calc(100vw-28px))] overflow-hidden rounded-[24px] bg-white shadow-float ring-1 ring-line/70 md:right-8" aria-label="Hộp thoại AI MathLab">
+    <div class="flex items-center justify-between bg-gradient-to-r from-secondary to-[#0a7d42] px-4 py-3 text-white">
+      <div>
+        <div class="font-headline text-lg font-extrabold">Hỏi MathLab</div>
+        <div class="text-xs text-white/85">Trợ lý AI hỗ trợ học sinh trong quá trình làm bài</div>
+      </div>
+      <button id="chatCloseBtn" class="rounded-lg bg-white/15 px-2 py-1 text-sm font-bold transition hover:bg-white/25" type="button">X</button>
+    </div>
+    <div id="chatMessages" class="chat-messages grid h-[calc(100%-128px)] content-start gap-3 overflow-y-auto bg-[#f7fbf8] px-4 py-4">
+      <div class="max-w-[88%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-sm leading-6 text-ink ring-1 ring-line/60">
+        Xin chào. Hãy gửi câu hỏi, tôi sẽ trả lời như Gemini (hệ thống này đang trong quá trình phát triển).
+      </div>
+    </div>
+    <form id="chatForm" class="grid grid-cols-[1fr_auto] gap-3 border-t border-line/70 bg-white px-4 py-4">
+      <input id="chatInput" type="text" placeholder="Nhập câu hỏi..." required class="min-w-0 rounded-2xl border-0 bg-surface-low px-4 py-3 text-sm text-ink placeholder:text-muted focus:ring-2 focus:ring-primary/30" />
+      <button id="chatSendBtn" type="submit" class="rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-white transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-60">Gửi</button>
+    </form>
+  </section>
+
+  <footer class="border-t border-line/60 bg-slate-50/70 px-6 py-10 md:px-8">
+    <div class="mx-auto flex max-w-[1580px] flex-col items-center justify-between gap-4 md:flex-row">
+      <div class="text-center md:text-left">
+        <div class="font-headline text-xl font-extrabold text-ink">MathLab</div>
+        <p class="mt-1 text-sm text-muted">© 2026 MathLab. Nền tảng học tập thông minh dành cho học sinh.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-muted">
+        <span>Ngân hàng đề thi</span>
+        <span>Hỗ trợ học tập</span>
+        <span>Chính sách bảo mật</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+
+    const API_BASE = window.API_BASE_URL || 'http://127.0.0.1:5000';
+    const contentEl = document.getElementById('content');
+    const timerEl = document.getElementById('timer');
+    const timerStatusEl = document.getElementById('timer-status');
+    const notificationEl = document.getElementById('notification');
+    const actionButtonsEl = document.getElementById('actionButtons');
+    const colorButtonsEl = document.getElementById('colorButtons');
+    const examContentShellEl = document.getElementById('examContentShell');
+    const examContentOverlayEl = document.getElementById('examContentOverlay');
+    const startExamBtnEl = document.getElementById('startExamBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const hintPreviewEl = document.getElementById('hintPreview');
+    const hintPreviewTitleEl = hintPreviewEl.querySelector('.hint-preview-title');
+    const hintPreviewBodyEl = hintPreviewEl.querySelector('.hint-preview-body');
+    const hintPreviewCloseBtn = document.getElementById('hintPreviewCloseBtn');
+    const topbarHomeLink = document.getElementById('topbarHomeLink');
+    const currentUsername = sessionStorage.getItem('currentUsername') || 'unknown';
+    const currentAccountStamp = sessionStorage.getItem('currentAccountStamp') || '';
+    const completionStorageKey = `examCompletionStatus:${currentUsername}:${currentAccountStamp}`;
+    const currentFullName = sessionStorage.getItem('currentFullName') || '';
+    const navStudentNameEl = document.getElementById('navStudentName');
+    if (navStudentNameEl) {
+      navStudentNameEl.textContent = currentFullName.trim() || currentUsername || 'Học sinh';
+    }
+    async function refreshStudentNameFromSource() {
+      if (!currentUsername || currentUsername === 'unknown' || !navStudentNameEl) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/student-profile?username=${encodeURIComponent(currentUsername)}`);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json?.profile) return;
+        const fullName = String(json.profile.fullName || currentUsername).trim() || currentUsername;
+        navStudentNameEl.textContent = fullName;
+        sessionStorage.setItem('currentFullName', fullName);
+      } catch (_) {
+        // Keep current value if backend is temporarily unreachable.
+      }
+    }
+    refreshStudentNameFromSource();
+    if (topbarHomeLink) {
+      topbarHomeLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        const shouldLeave = window.confirm('Cảnh báo: bạn cần tiếp tục làm bài.\nBạn có chắc muốn quay lại trang chọn đề?');
+        if (shouldLeave) {
+          window.location.href = 'hocsinh.html';
+        }
+      });
+    }
+    
+    // Hiển thị các nút gợi ý ngay khi vào trang (không cần bấm bắt đầu)
+    colorButtonsEl.style.display = 'flex';
+    const hintLegendEl = document.querySelector('.hint-legend');
+    if (hintLegendEl) {
+      hintLegendEl.style.display = 'block';
+    }
+
+    const EXAM_DURATION_SECONDS = 15 * 60;
+    const HINT_UNLOCK_REMAINING = 12 * 60;
+    let timeRemaining = EXAM_DURATION_SECONDS; // 15 phút = 900 giây
+    let timerInterval;
+    let timerStarted = false;
+    let examTimeoutHandled = false;
+    const usedHints = { hint1: false, hint2: false, hint3: false, hint4: false };
+    
+    // Tracking thời gian hành động
+    const pageLoadTime = Date.now();
+    let startExamTime = null;
+    const hintClickTimes = { hint1: null, hint2: null, hint3: null, hint4: null }; // Lúc bấm từng nút gợi ý
+    let helpPhaseStarted = false; // Tracking xem đã qua 3 phút chưa
+
+    // Ẩn description timer ban đầu
+    setTimeout(() => {
+      if (timerStatusEl) {
+        timerStatusEl.textContent = '';
+      }
+    }, 0);
+
+    // Hàm định dạng thời gian MM:SS
+    function formatTime(seconds) {
+      const mins = Math.floor(seconds / 60);
+      const secs = seconds % 60;
+      return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // Cập nhật hiển thị timer
+    function updateTimer() {
+      timerEl.textContent = formatTime(timeRemaining);
+      if (!timerStarted) return;
+
+      if (timeRemaining > 0) {
+        if (timerStatusEl) {
+          timerStatusEl.textContent = 'THỜI GIAN LÀM BÀI';
+          timerStatusEl.style.color = '#ee5733';
+        }
+      } else {
+        if (timerStatusEl) {
+          timerStatusEl.textContent = 'HẾT GIỜ';
+          timerStatusEl.style.color = '#c33';
+        }
+      }
+
+      const firstPhaseEl = document.getElementById('firstPhaseNotification');
+      const helpPhaseEl = document.getElementById('helpPhaseNotification');
+      const hintBtns = document.querySelectorAll('.color-btn');
+      const isHintUnlocked = timeRemaining > 0 && timeRemaining <= HINT_UNLOCK_REMAINING;
+
+      if (isHintUnlocked) {
+        if (!helpPhaseStarted) {
+          helpPhaseStarted = true;
+        }
+        firstPhaseEl.style.display = 'none';
+        helpPhaseEl.style.display = 'block';
+        submitBtn.style.display = 'inline-block';
+        hintBtns.forEach((btn) => {
+          const key = btn.dataset.hintKey;
+          btn.disabled = key ? !!usedHints[key] : false;
+        });
+      } else {
+        helpPhaseStarted = false;
+        if (timeRemaining > 0) {
+          firstPhaseEl.style.display = 'block';
+          helpPhaseEl.style.display = 'none';
+          submitBtn.style.display = 'none';
+        } else {
+          firstPhaseEl.style.display = 'none';
+          helpPhaseEl.style.display = 'none';
+          submitBtn.style.display = 'inline-block';
+        }
+        hintBtns.forEach(btn => btn.disabled = true);
+      }
+    }
+
+    // Hiển thị thông báo
+    function showNotification(message) {
+      notificationEl.textContent = message;
+      notificationEl.classList.add('show');
+      // Tự động ẩn sau 5 giây
+      setTimeout(() => {
+        notificationEl.classList.remove('show');
+      }, 5000);
+    }
+
+    // Hiển thị cụm nút thao tác
+    function showActionButtons() {
+      actionButtonsEl.classList.add('show');
+    }
+
+    // Bắt đầu timer
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        if (timeRemaining > 0) {
+          timeRemaining--;
+          updateTimer();
+          if (timeRemaining === 0) {
+            clearInterval(timerInterval);
+            if (!examTimeoutHandled) {
+              examTimeoutHandled = true;
+              markExamAsCompleted(1);
+              alert('Đã hết thời gian làm bài');
+              window.location.href = 'hocsinh.html';
+            }
+          }
+        } else {
+          clearInterval(timerInterval);
+        }
+      }, 1000);
+    }
+
+    function beginExam() {
+      if (timerStarted) return;
+      timerStarted = true;
+      startExamTime = Date.now();
+      if (examContentShellEl) {
+        examContentShellEl.classList.remove('is-locked');
+      }
+      if (examContentOverlayEl) {
+        examContentOverlayEl.classList.add('hidden');
+      }
+      updateTimer();
+      startTimer();
+      showActionButtons();
+    }
+
+    // Tracking click trên các nút gợi ý
+    const hintButtons = document.querySelectorAll('.color-btn');
+    hintButtons.forEach((btn, index) => {
+      const key = `hint${index + 1}`;
+      btn.dataset.hintKey = key;
+      btn.addEventListener('click', () => {
+        if (!hintClickTimes[key]) hintClickTimes[key] = Date.now();
+      });
+    });
+
+    const hintCache = new Map();
+    const greenHintButton = document.querySelector('.color-btn.green[data-hint-id="1"]');
+    const yellowHintButton = document.querySelector('.color-btn.yellow');
+    const orangeHintButton = document.querySelector('.color-btn.orange');
+    const redHintButton = document.querySelector('.color-btn.red');
+    let activeHintButton = null;
+    let activeHintLabel = '';
+
+    const defaultHint3Options = [
+      { id: '3.1', label: 'Em đang cần gợi ý để xác định ẩn và vị trí M' },
+      { id: '3.2', label: 'Em đang cần gợi ý để viết diện tích theo ẩn' },
+      { id: '3.3', label: 'Em đang cần gợi ý để lập tổng chi phí' },
+      { id: '3.4', label: 'Em đang cần gợi ý để giải điều kiện và kết luận' }
+    ];
+    let hint3Options = [...defaultHint3Options];
+    const hint3State = {
+      openedAt: null,
+      selectedOption: null,
+      selectedAt: null,
+      locked: false
+    };
+
+    function markExamAsCompleted(examNo) {
+      try {
+        const raw = localStorage.getItem(completionStorageKey);
+        const completionState = raw ? JSON.parse(raw) : {};
+        completionState[String(examNo)] = true;
+        localStorage.setItem(completionStorageKey, JSON.stringify(completionState));
+      } catch (error) {
+        console.error('Khong the luu trang thai hoan thanh de:', error);
+      }
+    }
+
+    function escapeHtml(input) {
+      return String(input || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderMathIn(element) {
+      if (!element || !window.MathJax || !window.MathJax.typesetPromise) return;
+      window.MathJax.typesetPromise([element]).catch(() => {});
+    }
+
+    // UI component: Hint 3 options + feedback
+    function createHint3OptionButton(option) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'hint3-option-card';
+      button.dataset.optionId = option.id;
+      button.textContent = option.label;
+      return button;
+    }
+
+    function buildHint3Panel() {
+      hintPreviewBodyEl.innerHTML = '';
+
+      const optionsWrap = document.createElement('div');
+      optionsWrap.className = 'hint3-options';
+      hint3Options.forEach((option) => {
+        const optionBtn = createHint3OptionButton(option);
+        if (hint3State.selectedOption === option.id) {
+          optionBtn.classList.add('selected');
+        }
+        if (hint3State.locked) {
+          optionBtn.disabled = option.id !== hint3State.selectedOption;
+        }
+        optionBtn.addEventListener('click', () => handleHint3OptionSelect(option.id));
+        optionsWrap.appendChild(optionBtn);
+      });
+
+      const feedbackEl = document.createElement('div');
+      feedbackEl.className = 'hint3-feedback';
+      feedbackEl.id = 'hint3Feedback';
+      feedbackEl.style.display = 'none';
+
+      const actionWrap = document.createElement('div');
+      actionWrap.className = 'hint3-actions';
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'hint3-reset-btn';
+      resetBtn.textContent = 'Xem gợi ý khác';
+      resetBtn.addEventListener('click', resetHint3Selection);
+      actionWrap.appendChild(resetBtn);
+
+      hintPreviewBodyEl.appendChild(optionsWrap);
+      hintPreviewBodyEl.appendChild(feedbackEl);
+      hintPreviewBodyEl.appendChild(actionWrap);
+    }
+
+    // Tracking logic: log action for Hint 3
+    function logHint3Selection(optionId) {
+      const clickTime = hintClickTimes.hint3 || Date.now();
+      const selectTime = hint3State.selectedAt || Date.now();
+      const payload = {
+        time_click_hint3: new Date(clickTime).toISOString(),
+        selected_option: optionId,
+        time_to_select_option: Number(((selectTime - clickTime) / 1000).toFixed(3))
+      };
+      console.log('[Hint3 Tracking]', payload);
+      return payload;
+    }
+
+    async function loadHint3Options() {
+      try {
+        const response = await fetch(`${API_BASE}/api/exam-content/1/hint3-options`);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !Array.isArray(data.options) || !data.options.length) {
+          return;
+        }
+        hint3Options = data.options
+          .map((item) => ({
+            id: String(item.id || '').trim(),
+            label: String(item.label || '').trim().replace(/^\s*\d+(?:\.\d+)?\s*[:.)-]?\s*/u, '')
+          }))
+          .filter((item) => item.id && item.label);
+      } catch (_) {
+        // fallback default options
+      }
+    }
+
+    function showHint3FeedbackState(html, className = '') {
+      const feedbackEl = document.getElementById('hint3Feedback');
+      if (!feedbackEl) return;
+      feedbackEl.className = `hint3-feedback${className ? ` ${className}` : ''}`;
+      feedbackEl.style.display = 'block';
+      feedbackEl.innerHTML = html;
+      renderMathIn(feedbackEl);
+    }
+
+    function resetHint3Selection() {
+      hint3State.selectedOption = null;
+      hint3State.selectedAt = null;
+      hint3State.locked = false;
+      buildHint3Panel();
+      const feedbackEl = document.getElementById('hint3Feedback');
+      if (feedbackEl) {
+        feedbackEl.style.display = 'none';
+        feedbackEl.innerHTML = '';
+      }
+    }
+
+    // Event handling: open Hint 3 menu and select one option
+    function showHint3Options(button, buttonLabel) {
+      if (!timerStarted || !button || button.disabled) {
+        return;
+      }
+      if (activeHintButton && activeHintButton !== button && hintPreviewEl.classList.contains('show')) {
+        blinkCloseHintButton();
+        return;
+      }
+      activeHintButton = button;
+      activeHintLabel = buttonLabel;
+      if (!hint3State.openedAt) {
+        hint3State.openedAt = Date.now();
+      }
+      hintPreviewEl.className = 'hint-preview show';
+      hintPreviewTitleEl.textContent = 'Nút 3 - Chọn mức hỗ trợ';
+      buildHint3Panel();
+      scrollToHintPreview();
+    }
+
+    async function handleHint3OptionSelect(optionId) {
+      if (hint3State.locked) return;
+      hint3State.selectedOption = optionId;
+      hint3State.selectedAt = Date.now();
+      hint3State.locked = true;
+      buildHint3Panel();
+      logHint3Selection(optionId);
+      showHint3FeedbackState('Đang tải phản hồi...', 'loading');
+
+      try {
+        const response = await fetch(`${API_BASE}/api/exam-content/1/hint3-feedback/${encodeURIComponent(optionId)}`);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.error) {
+          throw new Error(data.error || 'Không thể tải phản hồi cho lựa chọn này.');
+        }
+        const feedbackHtml = data.content_html || `<p>${escapeHtml(data.content || 'Không có nội dung')}</p>`;
+        showHint3FeedbackState(feedbackHtml);
+      } catch (error) {
+        showHint3FeedbackState(`<p>${escapeHtml(error.message)}</p>`);
+      }
+    }
+
+    function setHintPreviewState(title, content, className = '', useHtml = false) {
+      hintPreviewEl.className = 'hint-preview show';
+      if (className) {
+        hintPreviewEl.classList.add(className);
+      }
+      const normalizedTitle = String(title || '').trim();
+      hintPreviewTitleEl.textContent = normalizedTitle;
+      hintPreviewTitleEl.style.display = normalizedTitle ? 'block' : 'none';
+      const previewHead = hintPreviewEl.querySelector('.hint-preview-head');
+      if (previewHead) {
+        previewHead.classList.toggle('no-title', !normalizedTitle);
+      }
+      if (useHtml) {
+        hintPreviewBodyEl.innerHTML = content;
+        renderMathIn(hintPreviewBodyEl);
+      } else {
+        hintPreviewBodyEl.textContent = content;
+      }
+    }
+
+    function scrollToHintPreview() {
+      if (!hintPreviewEl) return;
+      hintPreviewEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function blinkCloseHintButton() {
+      if (!hintPreviewCloseBtn) return;
+      hintPreviewCloseBtn.classList.remove('attention');
+      void hintPreviewCloseBtn.offsetWidth;
+      hintPreviewCloseBtn.classList.add('attention');
+      window.setTimeout(() => {
+        hintPreviewCloseBtn.classList.remove('attention');
+      }, 2300);
+    }
+
+    function closeActiveHintPreview() {
+      hintPreviewEl.classList.remove('show', 'loading', 'error');
+      hintPreviewTitleEl.textContent = '';
+      hintPreviewBodyEl.textContent = '';
+      hint3State.openedAt = null;
+      hint3State.selectedOption = null;
+      hint3State.selectedAt = null;
+      hint3State.locked = false;
+      if (activeHintButton) {
+        const key = activeHintButton.dataset.hintKey;
+        if (key) {
+          usedHints[key] = true;
+        }
+        activeHintButton.disabled = true;
+        activeHintButton.title = `${activeHintLabel} da duoc su dung`;
+      }
+      activeHintButton = null;
+      activeHintLabel = '';
+    }
+
+    async function showHintPreview(buttonOrHintId, hintIdOrLabel, maybeLabel) {
+      const button = typeof buttonOrHintId === 'number' || typeof buttonOrHintId === 'string'
+        ? greenHintButton
+        : buttonOrHintId;
+      const hintId = typeof buttonOrHintId === 'number' || typeof buttonOrHintId === 'string'
+        ? Number(buttonOrHintId)
+        : hintIdOrLabel;
+      const buttonLabel = typeof buttonOrHintId === 'number' || typeof buttonOrHintId === 'string'
+        ? hintIdOrLabel
+        : maybeLabel;
+
+      if (!timerStarted || !button || button.disabled) {
+        return;
+      }
+
+      if (activeHintButton && activeHintButton !== button && hintPreviewEl.classList.contains('show')) {
+        blinkCloseHintButton();
+        return;
+      }
+
+      activeHintButton = button;
+      activeHintLabel = buttonLabel;
+
+      const cacheKey = `exam-1-hint-${hintId}`;
+      if (hintCache.has(cacheKey)) {
+        setHintPreviewState(buttonLabel, hintCache.get(cacheKey), '', true);
+        scrollToHintPreview();
+        return;
+      }
+
+      setHintPreviewState(buttonLabel, 'Đang tải nội dung gợi ý...', 'loading');
+      scrollToHintPreview();
+
+      try {
+        const response = await fetch(`${API_BASE}/api/exam-content/1/hint/${hintId}`);
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.error) {
+          throw new Error(data.error || 'Không thể tải nội dung gợi ý.');
+        }
+
+        const contentHtml = data.content_html || `<p>${escapeHtml(data.content || 'Không có nội dung')}</p>`;
+        hintCache.set(cacheKey, contentHtml);
+        setHintPreviewState(buttonLabel, contentHtml, '', true);
+      } catch (error) {
+        setHintPreviewState(buttonLabel, error.message, 'error');
+      }
+    }
+
+    if (greenHintButton) {
+      greenHintButton.addEventListener('click', () => {
+        showHintPreview(greenHintButton, 1, '');
+      });
+    }
+
+    if (yellowHintButton) {
+      yellowHintButton.addEventListener('click', () => {
+        showHintPreview(yellowHintButton, 2, '');
+      });
+    }
+
+    if (orangeHintButton) {
+      orangeHintButton.addEventListener('click', () => {
+        showHint3Options(orangeHintButton, 'Goi y phan tich');
+      });
+    }
+
+    if (redHintButton) {
+      redHintButton.addEventListener('click', () => {
+        showHintPreview(redHintButton, 4, '');
+      });
+    }
+
+    if (hintPreviewCloseBtn) {
+      hintPreviewCloseBtn.addEventListener('click', closeActiveHintPreview);
+    }
+
+    if (startExamBtnEl) {
+      startExamBtnEl.addEventListener('click', beginExam);
+    }
+    
+    // Xử lý sự kiện khi bấm nút "Nộp bài"
+    submitBtn.addEventListener('click', () => {
+      document.getElementById('submissionModal').classList.add('show');
+      updateSubmissionSubmitState();
+    });
+    const submissionModal = document.getElementById('submissionModal');
+    const submissionCloseBtn = document.getElementById('submissionCloseBtn');
+    const submissionCancelBtn = document.getElementById('submissionCancelBtn');
+    const submissionForm = document.getElementById('submissionForm');
+    const fileUploadArea = document.getElementById('fileUploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+    const answerText = document.getElementById('answerText');
+    const submissionSubmitBtn = document.getElementById('submissionSubmitBtn');
+
+    let uploadedFiles = [];
+
+    function updateSubmissionSubmitState() {
+      if (!submissionSubmitBtn) return;
+      const hasAtLeastOneFile = uploadedFiles.length > 0;
+      submissionSubmitBtn.disabled = !hasAtLeastOneFile;
+      submissionSubmitBtn.title = hasAtLeastOneFile ? '' : 'Vui lòng tải ít nhất 1 file trước khi nộp bài';
+    }
+
+    updateSubmissionSubmitState();
+
+    // Đóng modal
+    submissionCloseBtn.addEventListener('click', () => {
+      submissionModal.classList.remove('show');
+    });
+
+    submissionCancelBtn.addEventListener('click', () => {
+      submissionModal.classList.remove('show');
+    });
+
+    // Click vào upload area để mở file picker
+    fileUploadArea.addEventListener('click', () => {
+      fileInput.click();
+    });
+
+    // Xử lý file được chọn
+    fileInput.addEventListener('change', (e) => {
+      handleFiles(e.target.files);
+    });
+
+    // Xử lý drag & drop
+    fileUploadArea.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileUploadArea.classList.add('drag-over');
+    });
+
+    fileUploadArea.addEventListener('dragleave', () => {
+      fileUploadArea.classList.remove('drag-over');
+    });
+
+    fileUploadArea.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileUploadArea.classList.remove('drag-over');
+      handleFiles(e.dataTransfer.files);
+    });
+
+    // Xử lý các file được chọn
+    function handleFiles(files) {
+      for (let file of files) {
+        // Kiểm tra kích thước file (tối đa 10MB)
+        if (file.size > 10 * 1024 * 1024) {
+          alert(`File ${file.name} quá lớn. Tối đa 10MB`);
+          continue;
+        }
+
+        // Kiểm tra loại file
+        const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png', 'image/jpg', 
+                             'application/msword', 
+                             'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                             'application/vnd.ms-powerpoint',
+                             'application/vnd.openxmlformats-officedocument.presentationml.presentation'];
+        if (!allowedTypes.includes(file.type)) {
+          alert(`Loại file ${file.name} không được hỗ trợ`);
+          continue;
+        }
+
+        uploadedFiles.push(file);
+      }
+
+      // Cập nhật danh sách file
+      updateFileList();
+      fileInput.value = ''; // Reset input
+    }
+
+    // Cập nhật danh sách file đã chọn
+    function updateFileList() {
+      fileList.innerHTML = '';
+      uploadedFiles.forEach((file, index) => {
+        const fileItem = document.createElement('div');
+        fileItem.className = 'file-item';
+        fileItem.innerHTML = `
+          <span class="file-item-name">📎 ${file.name} (${(file.size / 1024).toFixed(2)} KB)</span>
+          <button type="button" class="file-item-remove" data-index="${index}">✕</button>
+        `;
+        fileList.appendChild(fileItem);
+
+        // Xử lý xóa file
+        fileItem.querySelector('.file-item-remove').addEventListener('click', (e) => {
+          e.preventDefault();
+          uploadedFiles.splice(index, 1);
+          updateFileList();
+        });
+      });
+
+      updateSubmissionSubmitState();
+    }
+
+    // Xử lý submit form
+    submissionForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const answer = answerText.value.trim();
+      
+      if (uploadedFiles.length === 0) {
+        alert('Vui lòng tải ít nhất 1 file lên trước khi nộp bài');
+        return;
+      }
+
+      if (!answer) {
+        alert('Vui lòng nhập lời giải trước khi nộp bài');
+        return;
+      }
+
+      // Tính toán thời gian
+      const submitTime = Date.now();
+      const timeFromPageLoadToStart = startExamTime ? (startExamTime - pageLoadTime) / 1000 : 0; // giây
+      const timeFromStartToSubmit = (submitTime - startExamTime) / 1000; // giây
+      
+      const hintTiming = {};
+      if (hintClickTimes.hint1) hintTiming.hint1 = (hintClickTimes.hint1 - startExamTime) / 1000;
+      if (hintClickTimes.hint2) hintTiming.hint2 = (hintClickTimes.hint2 - startExamTime) / 1000;
+      if (hintClickTimes.hint3) hintTiming.hint3 = (hintClickTimes.hint3 - startExamTime) / 1000;
+      if (hintClickTimes.hint4) hintTiming.hint4 = (hintClickTimes.hint4 - startExamTime) / 1000;
+
+      // Tạo FormData để gửi file + text
+      const formData = new FormData();
+      formData.append('answer', answer);
+      formData.append('exam_id', '1');
+      formData.append('username', currentUsername);
+      const elapsedTimeSeconds = Math.max(0, Math.floor(timeFromStartToSubmit));
+      formData.append('elapsed_time_mm_ss', formatTime(elapsedTimeSeconds));
+      
+      // Thêm dữ liệu tracking thời gian
+      formData.append('time_from_page_load_to_start', timeFromPageLoadToStart.toFixed(2));
+      formData.append('time_from_start_to_submit', timeFromStartToSubmit.toFixed(2));
+      formData.append('hint_timing', JSON.stringify(hintTiming));
+
+      // Thêm các file
+      uploadedFiles.forEach((file, index) => {
+        formData.append(`file_${index}`, file);
+      });
+
+      try {
+        const response = await fetch(`${API_BASE}/api/submit-answer`, {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (response.ok) {
+          markExamAsCompleted(1);
+          alert('✅ Nộp bài thành công! Hệ thống sẽ quay về trang đề thi.');
+          window.location.href = 'hocsinh.html';
+        } else {
+          alert(`❌ Lỗi: ${data.error || 'Không thể nộp bài'}`);
+        }
+      } catch (error) {
+        alert(`❌ Lỗi kết nối: ${error.message}`);
+      }
+    });
+
+    // Tải nội dung đề thi từ API
+    async function loadExamContent() {
+      try {
+        const response = await fetch(`${API_BASE}/api/exam-content/1`);
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        if (data.error) {
+          contentEl.innerHTML = `<div class="error">Lỗi: ${data.error}</div>`;
+        } else {
+          if (data.content_html) {
+            contentEl.innerHTML = data.content_html;
+            renderMathIn(contentEl);
+          } else {
+            contentEl.textContent = data.content || 'Không có nội dung';
+          }
+        }
+      } catch (error) {
+        contentEl.innerHTML = `<div class="error">Lỗi khi tải nội dung: ${error.message}</div>`;
+      }
+    }
+
+    // Chatbot logic
+    const chatbox = document.getElementById('chatbox');
+    const chatToggleBtn = document.getElementById('chatToggleBtn');
+    const chatCloseBtn = document.getElementById('chatCloseBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatHistory = [];
+    const CHAT_ENABLED_ON_EXAM_PAGE = false;
+    if (!CHAT_ENABLED_ON_EXAM_PAGE) {
+      if (chatToggleBtn) {
+        chatToggleBtn.disabled = true;
+        chatToggleBtn.style.display = 'none';
+        chatToggleBtn.title = 'Hỏi MathLab chỉ khả dụng tại trang hocsinh.html';
+      }
+      if (chatbox) {
+        chatbox.classList.add('hidden');
+        chatbox.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function appendMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = role === 'user'
+        ? 'justify-self-end max-w-[88%] rounded-2xl rounded-tr-md bg-emerald-100 px-4 py-3 text-sm leading-6 text-ink ring-1 ring-emerald-200'
+        : 'max-w-[88%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-sm leading-6 text-ink ring-1 ring-line/60';
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    async function sendChatMessage(text, history) {
+      const res = await fetch(`${API_BASE}/api/chat-gemini`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, username: currentUsername, exam_id: '1', history })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error || 'Không nhận được phản hồi từ Gemini.');
+      }
+      return json.reply || '';
+    }
+
+    chatToggleBtn.addEventListener('click', () => {
+      chatbox.classList.toggle('hidden');
+      if (!chatbox.classList.contains('hidden')) {
+        chatInput.focus();
+      }
+    });
+
+    chatCloseBtn.addEventListener('click', () => {
+      chatbox.classList.add('hidden');
+    });
+
+    chatForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      appendMessage('user', text);
+      chatInput.value = '';
+      chatInput.focus();
+      chatSendBtn.disabled = true;
+      const historyForApi = chatHistory.slice(-20);
+      const typingNode = appendMessage('bot', 'AI đang suy nghĩ...');
+      let dotCount = 0;
+      const typingTimer = setInterval(() => {
+        dotCount = (dotCount + 1) % 4;
+        typingNode.textContent = `AI đang suy nghĩ${'.'.repeat(dotCount)}`;
+      }, 350);
+
+      try {
+        const reply = await sendChatMessage(text, historyForApi);
+        clearInterval(typingTimer);
+        typingNode.textContent = reply || 'Không có nội dung trả lời.';
+        chatHistory.push({ role: 'user', text });
+        chatHistory.push({ role: 'bot', text: typingNode.textContent });
+      } catch (error) {
+        clearInterval(typingTimer);
+        typingNode.textContent = error.message || 'Đã có lỗi khi gọi Gemini.';
+      } finally {
+        chatSendBtn.disabled = false;
+      }
+    });
+
+    // Khởi động khi trang load
+    loadHint3Options();
+    loadExamContent();
+    hintPreviewEl.classList.remove('show', 'loading', 'error');
+    hintPreviewTitleEl.textContent = '';
+    hintPreviewBodyEl.textContent = '';
+    updateTimer();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

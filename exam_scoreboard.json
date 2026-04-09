@@ -1,0 +1,80 @@
+{
+  "scores": {
+    "dong::home": {
+      "username": "dong",
+      "examId": "home",
+      "score": 10.0,
+      "updatedAt": "2026-04-09T05:41:12Z",
+      "updatedBy": "dong"
+    },
+    "hoang::1": {
+      "username": "hoang",
+      "examId": "1",
+      "score": 9.0,
+      "updatedAt": "2026-04-09T05:52:31Z",
+      "updatedBy": "huudong1201"
+    },
+    "giahuy8::2": {
+      "username": "giahuy8",
+      "examId": "2",
+      "score": 9.1,
+      "updatedAt": "2026-04-09T07:12:19Z",
+      "updatedBy": "huudong1201"
+    },
+    "hoang::3": {
+      "username": "hoang",
+      "examId": "3",
+      "score": 9.0,
+      "updatedAt": "2026-04-09T06:53:56Z",
+      "updatedBy": "huudong1201"
+    }
+  },
+  "notifications": {
+    "dong": [
+      {
+        "id": "9478ea04c450ce",
+        "message": "Điểm đề home đã được cập nhật: 10.0",
+        "examId": "home",
+        "score": 10.0,
+        "createdAt": "2026-04-09T05:41:12Z",
+        "read": true
+      }
+    ],
+    "hoang": [
+      {
+        "id": "727f997cc56dcb",
+        "message": "Điểm đề 3 đã được cập nhật: 9.0",
+        "examId": "3",
+        "score": 9.0,
+        "createdAt": "2026-04-09T06:53:56Z",
+        "read": true
+      },
+      {
+        "id": "2f47c744221440",
+        "message": "Điểm đề 1 đã được cập nhật: 9.0",
+        "examId": "1",
+        "score": 9.0,
+        "createdAt": "2026-04-09T05:52:31Z",
+        "read": true
+      }
+    ],
+    "giahuy8": [
+      {
+        "id": "9d7662f6169a85",
+        "message": "Điểm đề 2 đã được cập nhật: 9.1",
+        "examId": "2",
+        "score": 9.1,
+        "createdAt": "2026-04-09T07:12:19Z",
+        "read": false
+      },
+      {
+        "id": "cc245650211d23",
+        "message": "Điểm đề 2 đã được cập nhật: 9.0",
+        "examId": "2",
+        "score": 9.0,
+        "createdAt": "2026-04-09T06:53:21Z",
+        "read": true
+      }
+    ]
+  }
+}

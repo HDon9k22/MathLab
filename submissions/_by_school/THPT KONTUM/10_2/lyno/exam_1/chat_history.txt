@@ -1,0 +1,4 @@
+[2026-03-23 04:42:33] user=lyno exam=1 status=OK
+Q: Bài 1. Một công viên có một khu đất hình tròn với đường kính . Ban quản lí muốn thiết kế hai bồn hoa hình tròn tiếp xúc ngoài với nhau tại điểm  di động trên đoạn . Đồng thời, cả 2 bồn hoa này đều phải tiếp xúc trong với đường bao của khu đất lớn. Phần diện tích đất còn lại (nằm ngoài hai bồn hoa nhưng vẫn ở trong khu đất hình tròn lớn) sẽ được dùng để trải thảm cỏ. Biết chi phí thi công như sau: Chi phí trồng hoa: 2 triệu VNĐ cho mỗi mét vuông. Chi phí trải thảm cỏ: 1 triệu VNĐ cho mỗi mét vuông. Hãy xác định vi trí của điểm  trên  sao cho tổng chi phí thi công cho toàn bộ khu đất này không vượt quá  triệu VNĐ.
+A: Để giải bài toán này, chúng ta cần xác định vị trí của điểm P trên đường kính AB, tính diện tích của các bồn hoa
+------------------------------------------------------------

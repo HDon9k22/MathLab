@@ -1,0 +1,906 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>MathLab - Lựa chọn đề thi</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#003fb1",
+            "primary-strong": "#1a56db",
+            secondary: "#006d36",
+            "secondary-soft": "#6dfe9c",
+            surface: "#f7f9fb",
+            "surface-low": "#f2f4f6",
+            "surface-card": "#ffffff",
+            ink: "#191c1e",
+            muted: "#5f6472",
+            line: "#d9deea",
+            outline: "#737686"
+          },
+          fontFamily: {
+            headline: ["Manrope", "sans-serif"],
+            body: ["Inter", "sans-serif"]
+          },
+          boxShadow: {
+            atmosphere: "0 20px 40px rgba(25, 28, 30, 0.06)",
+            float: "0 18px 42px rgba(20, 40, 66, 0.18)"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 450, "GRAD" 0, "opsz" 24;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(109, 254, 156, 0.12) 0%, transparent 28%),
+        radial-gradient(circle at 88% 2%, rgba(26, 86, 219, 0.1) 0%, transparent 24%),
+        linear-gradient(180deg, #f7f9fb 0%, #eef2f6 100%);
+    }
+
+    .bg-geometric {
+      background-image: radial-gradient(circle at 2px 2px, rgba(0, 109, 54, 0.05) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    .chat-messages::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .chat-messages::-webkit-scrollbar-thumb {
+      background: rgba(115, 118, 134, 0.28);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="bg-geometric min-h-screen font-body text-ink antialiased">
+  <nav class="fixed inset-x-0 top-0 z-40 h-20 border-b border-white/70 bg-white/82 backdrop-blur-xl">
+    <div class="mx-auto flex h-full w-full max-w-[1580px] items-center justify-between px-5 md:px-8">
+      <div class="flex items-center gap-4">
+        <span class="font-headline text-3xl font-extrabold tracking-tight text-primary lg:text-[2.05rem]">MathLab</span>
+        <div class="hidden h-8 w-px bg-line/80 lg:block"></div>
+        <span class="hidden text-[11px] leading-[1.25] text-outline lg:block">
+          <span class="whitespace-nowrap">(C) Nguyễn Viết Duy Bảo - Hoàng Hữu Đông</span><br>
+          <span class="whitespace-nowrap">Lê Bùi Quỳnh Chi - Nguyễn Thị Ly Nơ - Dương Khánh Huyền</span>
+        </span>
+      </div>
+      <div class="hidden items-center gap-5 md:ml-auto md:flex lg:gap-6">
+        <span class="whitespace-nowrap text-sm font-medium text-muted lg:text-base">Bảng tin</span>
+        <span class="whitespace-nowrap border-b-2 border-secondary pb-1 text-sm font-bold text-primary lg:text-base">Đề thi</span>
+        <button id="navResultsBtn" type="button" class="whitespace-nowrap border-0 bg-transparent p-0 text-sm font-medium text-muted transition hover:text-primary lg:text-base">Phân tích kết quả</button>
+        <span class="whitespace-nowrap text-sm font-medium text-muted lg:text-base">Sổ tay học tập</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <button id="notificationBtn" type="button" class="relative rounded-full p-2.5 text-muted transition hover:bg-surface-low hover:text-primary">
+            <span class="material-symbols-outlined text-[30px]">notifications</span>
+            <span id="notificationBadge" class="absolute -right-0.5 -top-0.5 hidden min-w-[18px] rounded-full bg-red-500 px-1.5 py-0.5 text-center text-[10px] font-bold leading-none text-white">0</span>
+          </button>
+          <div id="notificationPanel" class="absolute right-0 top-[calc(100%+8px)] hidden w-[320px] rounded-2xl bg-white p-3 shadow-float ring-1 ring-line/70">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <p class="text-sm font-extrabold text-ink">Thông báo điểm</p>
+              <button id="markNotificationsReadBtn" type="button" class="rounded-full bg-surface-low px-3 py-1 text-[11px] font-bold text-muted transition hover:text-primary">Đánh dấu đã xem</button>
+            </div>
+            <div id="notificationList" class="grid max-h-72 gap-2 overflow-y-auto pr-1">
+              <p class="rounded-xl bg-surface-low px-3 py-2 text-xs text-muted">Chưa có thông báo mới.</p>
+            </div>
+          </div>
+        </div>
+        <div class="hidden items-center gap-2 border-l border-line pl-3 sm:flex">
+          <span id="navStudentName" class="max-w-[220px] truncate text-base font-semibold text-ink lg:text-lg">Học sinh</span>
+          <span class="material-symbols-outlined text-[30px] text-primary" style="font-variation-settings:'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;">account_circle</span>
+        </div>
+        <a href="index0.html" class="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-surface-card px-2.5 py-1.5 text-[11px] font-semibold leading-none text-muted shadow-sm ring-1 ring-line/60 transition hover:text-ink">
+          <span class="material-symbols-outlined text-[16px]">logout</span>
+          <span class="hidden whitespace-nowrap lg:inline">Đăng xuất</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="pointer-events-none fixed -right-24 top-24 h-80 w-80 rounded-full bg-secondary-soft/15 blur-3xl"></div>
+  <div class="pointer-events-none fixed -left-20 bottom-0 h-72 w-72 rounded-full bg-primary/10 blur-3xl"></div>
+
+  <main class="mx-auto flex w-full max-w-[1580px] flex-col gap-8 px-5 pb-20 pt-28 md:px-8">
+    <section class="relative overflow-hidden rounded-[32px] bg-white/70 p-6 shadow-atmosphere ring-1 ring-white/85 backdrop-blur-md md:p-8 lg:p-10">
+      <div class="max-w-4xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-secondary">Không gian học tập cá nhân</p>
+        <h1 class="font-headline text-3xl font-extrabold uppercase tracking-tight text-ink md:text-5xl">
+          Hãy chọn đề thi
+        </h1>
+        <p id="welcomeText" class="mt-4 max-w-3xl text-base font-semibold leading-7 text-muted md:text-lg">
+          Xin chào học sinh  • Lớp chưa cập nhật - Trường chưa cập nhật
+        </p>
+      </div>
+    </section>
+
+    <section id="resultPanel" class="hidden rounded-[32px] bg-white/60 px-6 pb-6 pt-5 shadow-atmosphere ring-1 ring-white/85 backdrop-blur-md md:px-8 md:pb-8">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-headline text-2xl font-extrabold tracking-tight text-ink">Phân tích kết quả</h2>
+          <p class="mt-1 text-sm text-muted">Theo dõi trạng thái nộp bài và điểm giáo viên đã cập nhật cho từng đề.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="closeResultsBtn" type="button" class="rounded-full bg-surface-low px-4 py-2 text-sm font-bold text-muted transition hover:text-ink">Quay lại đề thi</button>
+          <button id="refreshResultsBtn" type="button" class="rounded-full bg-primary px-4 py-2 text-sm font-bold text-white transition hover:bg-primary-strong">Làm mới kết quả</button>
+        </div>
+      </div>
+      <div id="resultStatus" class="mb-3 text-sm font-semibold text-primary">Nhấn "Phân tích kết quả" để tải dữ liệu điểm.</div>
+      <div id="resultList" class="grid gap-4 md:grid-cols-2">
+        <article class="rounded-2xl bg-white p-4 ring-1 ring-line/70">
+          <p class="text-sm text-muted">Chưa có dữ liệu kết quả.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="examListSection" class="rounded-[32px] bg-white/55 px-6 pb-6 pt-3 shadow-atmosphere ring-1 ring-white/80 backdrop-blur-md md:px-8 md:pb-8 md:pt-4">
+      <div class="mb-0 flex flex-col gap-2 md:flex-row md:items-end md:justify-end">
+        <button id="resultShortcutBtn" type="button" class="inline-flex items-center gap-2 self-start rounded-full bg-primary/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.12em] text-primary transition hover:bg-primary/15 md:hidden">
+          <span class="material-symbols-outlined text-base">analytics</span>
+          Phân tích kết quả
+        </button>
+        <div id="status" class="text-sm font-semibold text-primary"></div>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="md:col-span-2 rounded-2xl bg-primary/5 px-4 py-3 ring-1 ring-primary/15" data-grade-group="8">
+          <p class="text-sm font-extrabold uppercase tracking-[0.12em] text-primary">Danh sách đề - Lớp 8</p>
+        </div>
+
+        <button class="exam-btn group relative overflow-hidden rounded-[28px] bg-surface-card p-6 text-left shadow-sm ring-1 ring-line/60 transition duration-300 hover:-translate-y-1 hover:shadow-atmosphere hover:ring-secondary/35" type="button" data-exam="1" data-grade-group="8">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="rounded-2xl bg-secondary/10 p-3 text-secondary transition group-hover:bg-secondary group-hover:text-white">
+              <span class="material-symbols-outlined text-[30px]">functions</span>
+            </div>
+            <span class="rounded-full bg-secondary-soft/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">Sẵn sàng</span>
+          </div>
+          <h3 class="font-headline text-2xl font-extrabold text-ink">Đề số 1</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">Đề kiểm tra nền tảng để bắt đầu quá trình luyện tập và đánh giá năng lực.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-outline">
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">timer</span>15 phút</span>
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">auto_stories</span>Đề mở</span>
+          </div>
+          <span class="material-symbols-outlined absolute bottom-6 right-6 text-secondary opacity-0 transition group-hover:opacity-100">arrow_forward_ios</span>
+        </button>
+
+        <button class="exam-btn group relative overflow-hidden rounded-[28px] bg-surface-card p-6 text-left shadow-sm ring-1 ring-line/60 transition duration-300 hover:-translate-y-1 hover:shadow-atmosphere hover:ring-secondary/35" type="button" data-exam="2" data-grade-group="8">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="rounded-2xl bg-primary/10 p-3 text-primary transition group-hover:bg-primary group-hover:text-white">
+              <span class="material-symbols-outlined text-[30px]">category</span>
+            </div>
+            <span class="rounded-full bg-secondary-soft/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">Sẵn sàng</span>
+          </div>
+          <h3 class="font-headline text-2xl font-extrabold text-ink">Đề số 2</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">Nội dung tiếp nối để học sinh tiếp tục mở rộng kỹ năng giải toán.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-outline">
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">timer</span>15 phút</span>
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">auto_stories</span>Đề mở</span>
+          </div>
+          <span class="material-symbols-outlined absolute bottom-6 right-6 text-secondary opacity-0 transition group-hover:opacity-100">arrow_forward_ios</span>
+        </button>
+
+        <button class="exam-btn group relative overflow-hidden rounded-[28px] bg-surface-card p-6 text-left shadow-sm ring-1 ring-line/60 transition duration-300 hover:-translate-y-1 hover:shadow-atmosphere hover:ring-secondary/35" type="button" data-exam="3" data-grade-group="8">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="rounded-2xl bg-secondary/10 p-3 text-secondary transition group-hover:bg-secondary group-hover:text-white">
+              <span class="material-symbols-outlined text-[30px]">architecture</span>
+            </div>
+            <span class="rounded-full bg-secondary-soft/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">Sẵn sàng</span>
+          </div>
+          <h3 class="font-headline text-2xl font-extrabold text-ink">Đề số 3</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">Đề luyện tập nâng cao để học sinh lớp 8 tiếp tục rèn tư duy và làm quen với dạng toán mở rộng.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-outline">
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">timer</span>15 phút</span>
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">auto_stories</span>Đề mở</span>
+          </div>
+          <span class="material-symbols-outlined absolute bottom-6 right-6 text-secondary opacity-0 transition group-hover:opacity-100">arrow_forward_ios</span>
+        </button>
+
+        <button class="exam-btn group relative overflow-hidden rounded-[28px] bg-amber-50 p-6 text-left shadow-sm ring-1 ring-amber-300/80 transition duration-300 hover:-translate-y-1 hover:shadow-atmosphere hover:ring-amber-400" type="button" data-exam="backup8" data-grade-group="8" data-locked="true">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="rounded-2xl bg-amber-200 p-3 text-amber-800">
+              <span class="material-symbols-outlined text-[30px]">lock</span>
+            </div>
+            <span class="rounded-full bg-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-800">Đang khóa</span>
+          </div>
+          <h3 class="font-headline text-2xl font-extrabold text-ink">Đề dự phòng</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">Đề dự phòng hiện đang khóa.</p>
+          <span class="material-symbols-outlined absolute bottom-6 right-6 text-amber-700 opacity-100">lock</span>
+        </button>
+
+        <div class="md:col-span-2 rounded-2xl bg-secondary/5 px-4 py-3 ring-1 ring-secondary/15" data-grade-group="10">
+          <p class="text-sm font-extrabold uppercase tracking-[0.12em] text-secondary">Danh sách đề - Lớp 10</p>
+        </div>
+
+        <button class="exam-btn group relative overflow-hidden rounded-[28px] bg-surface-card p-6 text-left shadow-sm ring-1 ring-line/60 transition duration-300 hover:-translate-y-1 hover:shadow-atmosphere hover:ring-secondary/35" type="button" data-exam="4" data-grade-group="10">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="rounded-2xl bg-secondary/10 p-3 text-secondary transition group-hover:bg-secondary group-hover:text-white">
+              <span class="material-symbols-outlined text-[30px]">architecture</span>
+            </div>
+            <span class="rounded-full bg-secondary-soft/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">Sẵn sàng</span>
+          </div>
+          <h3 class="font-headline text-2xl font-extrabold text-ink">Đề số 4</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">Đề kiểm tra nền tảng để học sinh lớp 10 bắt đầu quá trình luyện tập và đánh giá năng lực.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-outline">
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">timer</span>15 phút</span>
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">auto_stories</span>Đề mở</span>
+          </div>
+          <span class="material-symbols-outlined absolute bottom-6 right-6 text-secondary opacity-0 transition group-hover:opacity-100">arrow_forward_ios</span>
+        </button>
+
+        <button class="exam-btn group relative overflow-hidden rounded-[28px] bg-surface-card p-6 text-left shadow-sm ring-1 ring-line/60 transition duration-300 hover:-translate-y-1 hover:shadow-atmosphere hover:ring-secondary/35" type="button" data-exam="5" data-grade-group="10">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="rounded-2xl bg-primary/10 p-3 text-primary transition group-hover:bg-primary group-hover:text-white">
+              <span class="material-symbols-outlined text-[30px]">calculate</span>
+            </div>
+            <span class="rounded-full bg-secondary-soft/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">Sẵn sàng</span>
+          </div>
+          <h3 class="font-headline text-2xl font-extrabold text-ink">Đề số 5</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">Nội dung tiếp nối để học sinh lớp 10 tiếp tục mở rộng kỹ năng giải toán.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-outline">
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">timer</span>15 phút</span>
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">auto_stories</span>Đề mở</span>
+          </div>
+          <span class="material-symbols-outlined absolute bottom-6 right-6 text-secondary opacity-0 transition group-hover:opacity-100">arrow_forward_ios</span>
+        </button>
+
+        <button class="exam-btn group relative overflow-hidden rounded-[28px] bg-surface-card p-6 text-left shadow-sm ring-1 ring-line/60 transition duration-300 hover:-translate-y-1 hover:shadow-atmosphere hover:ring-secondary/35" type="button" data-exam="6" data-grade-group="10">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="rounded-2xl bg-secondary/10 p-3 text-secondary transition group-hover:bg-secondary group-hover:text-white">
+              <span class="material-symbols-outlined text-[30px]">query_stats</span>
+            </div>
+            <span class="rounded-full bg-secondary-soft/20 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-secondary">Sẵn sàng</span>
+          </div>
+          <h3 class="font-headline text-2xl font-extrabold text-ink">Đề số 6</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">Đề luyện tập nâng cao để học sinh lớp 10 tiếp tục rèn tư duy và làm quen với dạng toán mở rộng.</p>
+          <div class="mt-5 flex items-center gap-5 text-sm text-outline">
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">timer</span>15 phút</span>
+            <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px]">auto_stories</span>Đề mở</span>
+          </div>
+          <span class="material-symbols-outlined absolute bottom-6 right-6 text-secondary opacity-0 transition group-hover:opacity-100">arrow_forward_ios</span>
+        </button>
+
+        <button class="exam-btn group relative overflow-hidden rounded-[28px] bg-amber-50 p-6 text-left shadow-sm ring-1 ring-amber-300/80 transition duration-300 hover:-translate-y-1 hover:shadow-atmosphere hover:ring-amber-400" type="button" data-exam="backup10" data-grade-group="10" data-locked="true">
+          <div class="mb-5 flex items-start justify-between gap-4">
+            <div class="rounded-2xl bg-amber-200 p-3 text-amber-800">
+              <span class="material-symbols-outlined text-[30px]">lock</span>
+            </div>
+            <span class="rounded-full bg-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-amber-800">Đang khóa</span>
+          </div>
+          <h3 class="font-headline text-2xl font-extrabold text-ink">Đề dự phòng</h3>
+          <p class="mt-2 text-sm leading-6 text-muted">Đề dự phòng hiện đang khóa.</p>
+          <span class="material-symbols-outlined absolute bottom-6 right-6 text-amber-700 opacity-100">lock</span>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <button id="chatToggleBtn" class="fixed bottom-8 right-8 z-50 inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-primary to-emerald-400 px-6 py-4 text-sm font-bold tracking-tight text-white shadow-float transition duration-300 hover:scale-105" type="button">
+    <span class="material-symbols-outlined text-xl">forum</span>
+    <span>Hỏi MathLab</span>
+  </button>
+
+  <section id="chatbox" class="fixed bottom-28 right-5 z-50 hidden h-[470px] w-[min(380px,calc(100vw-28px))] overflow-hidden rounded-[24px] bg-white shadow-float ring-1 ring-line/70 md:right-8" aria-label="Hộp thoại AI MathLab">
+    <div class="flex items-center justify-between bg-gradient-to-r from-secondary to-[#0a7d42] px-4 py-3 text-white">
+      <div>
+        <div class="font-headline text-lg font-extrabold">Hỏi MathLab</div>
+        <div class="text-xs text-white/85">Trợ lý AI hỗ trợ học sinh trong quá trình làm bài</div>
+      </div>
+      <button id="chatCloseBtn" class="rounded-lg bg-white/15 px-2 py-1 text-sm font-bold transition hover:bg-white/25" type="button">X</button>
+    </div>
+    <div id="chatMessages" class="chat-messages grid h-[calc(100%-128px)] content-start gap-3 overflow-y-auto bg-[#f7fbf8] px-4 py-4">
+      <div class="max-w-[88%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-sm leading-6 text-ink ring-1 ring-line/60">
+        Xin chào. Hãy gửi câu hỏi, tôi sẽ trả lời như Gemini (hệ thống này đang trong quá trình phát triển).
+      </div>
+    </div>
+    <form id="chatForm" class="grid grid-cols-[1fr_auto] gap-3 border-t border-line/70 bg-white px-4 py-4">
+      <input id="chatInput" type="text" placeholder="Nhập câu hỏi..." required class="min-w-0 rounded-2xl border-0 bg-surface-low px-4 py-3 text-sm text-ink placeholder:text-muted focus:ring-2 focus:ring-primary/30" />
+      <button id="chatSendBtn" type="submit" class="rounded-2xl bg-primary px-4 py-3 text-sm font-bold text-white transition hover:bg-primary-strong disabled:cursor-not-allowed disabled:opacity-60">Gửi</button>
+    </form>
+  </section>
+
+  <footer class="border-t border-line/60 bg-slate-50/70 px-6 py-10 md:px-8">
+    <div class="mx-auto flex max-w-[1580px] flex-col items-center justify-between gap-4 md:flex-row">
+      <div class="text-center md:text-left">
+        <div class="font-headline text-xl font-extrabold text-ink">MathLab</div>
+        <p class="mt-1 text-sm text-muted">© 2026 MathLab. Nền tảng học tập thông minh dành cho học sinh.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-muted">
+        <span>Ngân hàng đề thi</span>
+        <span>Hỗ trợ học tập</span>
+        <span>Chính sách bảo mật</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const API_BASE = window.API_BASE_URL || 'http://127.0.0.1:5000';
+    const currentUsername = sessionStorage.getItem('currentUsername') || 'unknown';
+    const currentFullName = sessionStorage.getItem('currentFullName') || '';
+    const currentSchoolName = sessionStorage.getItem('studentSchoolName') || '';
+    const currentHomeroomClass = sessionStorage.getItem('studentHomeroomClass') || '';
+    const currentExamId = 'home';
+    const navStudentNameEl = document.getElementById('navStudentName');
+    const navResultsBtn = document.getElementById('navResultsBtn');
+    const resultShortcutBtn = document.getElementById('resultShortcutBtn');
+    const resultPanelEl = document.getElementById('resultPanel');
+    const examListSectionEl = document.getElementById('examListSection');
+    const resultStatusEl = document.getElementById('resultStatus');
+    const resultListEl = document.getElementById('resultList');
+    const closeResultsBtn = document.getElementById('closeResultsBtn');
+    const refreshResultsBtn = document.getElementById('refreshResultsBtn');
+    const notificationBtn = document.getElementById('notificationBtn');
+    const notificationBadgeEl = document.getElementById('notificationBadge');
+    const notificationPanelEl = document.getElementById('notificationPanel');
+    const notificationListEl = document.getElementById('notificationList');
+    const markNotificationsReadBtn = document.getElementById('markNotificationsReadBtn');
+    const welcomeTextEl = document.getElementById('welcomeText');
+    const currentAccountStamp = sessionStorage.getItem('currentAccountStamp') || '';
+    const completionStorageKey = `examCompletionStatus:${currentUsername}:${currentAccountStamp}`;
+    const examElements = document.querySelectorAll('[data-grade-group]');
+    const examButtons = [...document.querySelectorAll('.exam-btn')];
+    let allowedExamNos = null;
+    let examAccessState = defaultExamAccess();
+    let studentResultState = { results: [], notifications: [], unreadCount: 0 };
+
+    const resolvedStudentName = currentFullName.trim() || currentUsername;
+    const resolvedClass = currentHomeroomClass.trim() || 'Chưa cập nhật';
+    const resolvedSchool = currentSchoolName.trim() || 'Chưa cập nhật';
+    navStudentNameEl.textContent = resolvedStudentName || 'Học sinh';
+    welcomeTextEl.textContent = `Xin chào ${resolvedStudentName}! • Lớp ${resolvedClass} - ${resolvedSchool}`;
+
+    function defaultExamAccess() {
+      return {
+        '1': true,
+        '2': true,
+        '3': true,
+        'backup8': false,
+        '4': true,
+        '5': true,
+        '6': true,
+        'backup10': false
+      };
+    }
+
+    function normalizeExamAccess(access) {
+      const normalized = defaultExamAccess();
+      if (!access || typeof access !== 'object') return normalized;
+      Object.keys(normalized).forEach((key) => {
+        normalized[key] = Boolean(access[key]);
+      });
+      return normalized;
+    }
+
+    function isExamLocked(examNo) {
+      return !Boolean(examAccessState[examNo]);
+    }
+
+    function applyExamAccessStyles() {
+      examButtons.forEach((btn) => {
+        const examNo = btn.dataset.exam;
+        const isBackupExam = examNo === 'backup8' || examNo === 'backup10';
+        const locked = isExamLocked(examNo);
+        const badge = btn.querySelector('span.rounded-full');
+        const description = btn.querySelector('p.mt-2');
+        const trailingIcon = btn.querySelector('.material-symbols-outlined.absolute');
+
+        btn.dataset.locked = locked ? 'true' : 'false';
+        btn.classList.remove('ring-red-300/80', 'hover:ring-red-400/80');
+
+        if (locked) {
+          if (!isBackupExam) {
+            btn.classList.add('ring-line/60', 'hover:ring-secondary/35');
+          }
+
+          if (badge) {
+            badge.textContent = 'Đang khóa';
+            if (isBackupExam) {
+              badge.classList.remove('bg-secondary-soft/20', 'text-secondary', 'bg-red-100', 'text-red-700');
+              badge.classList.add('bg-amber-200', 'text-amber-800');
+            } else {
+              badge.classList.remove('bg-secondary-soft/20', 'text-secondary', 'bg-red-100', 'text-red-700');
+              badge.classList.add('bg-surface-low', 'text-outline');
+            }
+          }
+
+          if (description) {
+            description.textContent = isBackupExam
+              ? 'Đề dự phòng hiện đang khóa.'
+              : 'Đề hiện đang khóa. Vui lòng liên hệ giáo viên để được mở truy cập.';
+          }
+
+          if (trailingIcon) {
+            trailingIcon.textContent = 'lock';
+            if (isBackupExam) {
+              trailingIcon.classList.remove('text-secondary', 'opacity-0', 'group-hover:opacity-100', 'text-outline');
+              trailingIcon.classList.add('text-amber-700', 'opacity-100');
+            } else {
+              trailingIcon.classList.remove('text-secondary', 'opacity-0', 'group-hover:opacity-100');
+              trailingIcon.classList.add('text-outline', 'opacity-100');
+            }
+          }
+          return;
+        }
+
+        if (badge) {
+          badge.textContent = 'Sẵn sàng';
+          badge.classList.remove('bg-surface-low', 'text-outline', 'bg-red-100', 'text-red-700');
+          if (isBackupExam) {
+            badge.classList.remove('bg-amber-200', 'text-amber-800');
+          }
+          badge.classList.add('bg-secondary-soft/20', 'text-secondary');
+        }
+
+        if (description) {
+          if (isBackupExam) {
+            description.textContent = 'Đề dự phòng đã được mở. Học sinh có thể truy cập.';
+          } else if (examNo === '1') {
+            description.textContent = 'Đề kiểm tra nền tảng để bắt đầu quá trình luyện tập và đánh giá năng lực.';
+          } else if (examNo === '2') {
+            description.textContent = 'Nội dung tiếp nối để học sinh tiếp tục mở rộng kỹ năng giải toán.';
+          } else if (examNo === '3') {
+            description.textContent = 'Đề luyện tập nâng cao để học sinh lớp 8 tiếp tục rèn tư duy và làm quen với dạng toán mở rộng.';
+          } else if (examNo === '4') {
+            description.textContent = 'Đề kiểm tra nền tảng để học sinh lớp 10 bắt đầu quá trình luyện tập và đánh giá năng lực.';
+          } else if (examNo === '5') {
+            description.textContent = 'Nội dung tiếp nối để học sinh lớp 10 tiếp tục mở rộng kỹ năng giải toán.';
+          } else if (examNo === '6') {
+            description.textContent = 'Đề luyện tập nâng cao để học sinh lớp 10 tiếp tục rèn tư duy và làm quen với dạng toán mở rộng.';
+          }
+        }
+
+        if (trailingIcon) {
+          trailingIcon.textContent = 'arrow_forward_ios';
+          trailingIcon.classList.remove('text-amber-700', 'text-outline', 'opacity-100');
+          trailingIcon.classList.add('text-secondary', 'opacity-0', 'group-hover:opacity-100');
+        }
+      });
+    }
+
+    async function loadExamAccessFromSource() {
+      try {
+        const res = await fetch(`${API_BASE}/api/exam-access`);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.error) {
+          throw new Error(json.error || 'Không tải được trạng thái mở khóa đề.');
+        }
+        examAccessState = normalizeExamAccess(json.access);
+      } catch (_) {
+        examAccessState = defaultExamAccess();
+      }
+      applyExamAccessStyles();
+      applyCompletedExamStyles();
+    }
+
+    function formatDateTime(value) {
+      const text = String(value || '').trim();
+      if (!text) return '—';
+      const date = new Date(text);
+      if (Number.isNaN(date.getTime())) return text;
+      return date.toLocaleString('vi-VN', { hour12: false });
+    }
+
+    function examLabel(examId) {
+      const examText = String(examId || '').trim();
+      if (!examText) return 'Đề chưa xác định';
+      if (examText === 'backup8') return 'Đề dự phòng (Lớp 8)';
+      if (examText === 'backup10') return 'Đề dự phòng (Lớp 10)';
+      return `Đề số ${examText}`;
+    }
+
+    function setResultStatus(text, isError = false) {
+      if (!resultStatusEl) return;
+      resultStatusEl.textContent = text;
+      resultStatusEl.classList.toggle('text-red-600', isError);
+      resultStatusEl.classList.toggle('text-primary', !isError);
+    }
+
+    function renderResultCards(results) {
+      if (!resultListEl) return;
+      if (!Array.isArray(results) || !results.length) {
+        resultListEl.innerHTML = `
+          <article class="rounded-2xl bg-white p-4 ring-1 ring-line/70">
+            <p class="text-sm text-muted">Chưa có dữ liệu nộp bài hoặc chưa có điểm được cập nhật.</p>
+          </article>
+        `;
+        return;
+      }
+
+      resultListEl.innerHTML = results.map((item) => {
+        const scoreReady = item.score !== null && typeof item.score !== 'undefined';
+        const submitted = Boolean(item.submitted);
+        const statusText = scoreReady
+          ? 'Đã có điểm'
+          : (submitted ? 'Đã nộp, chờ giáo viên chấm' : 'Chưa nộp bài');
+        const statusClass = scoreReady ? 'text-emerald-700 bg-emerald-100' : (submitted ? 'text-amber-700 bg-amber-100' : 'text-slate-700 bg-slate-100');
+        const scoreText = scoreReady ? `${item.score}` : '—';
+        return `
+          <article class="rounded-2xl bg-white p-4 ring-1 ring-line/70">
+            <div class="mb-2 flex items-start justify-between gap-2">
+              <h3 class="font-headline text-xl font-extrabold text-ink">${examLabel(item.examId)}</h3>
+              <span class="rounded-full px-3 py-1 text-[11px] font-bold ${statusClass}">${statusText}</span>
+            </div>
+            <div class="grid gap-1 text-sm text-muted">
+              <p><strong class="text-ink">Điểm:</strong> ${scoreText}</p>
+              <p><strong class="text-ink">Nộp bài lúc:</strong> ${formatDateTime(item.submittedAt)}</p>
+              <p><strong class="text-ink">Giáo viên cập nhật:</strong> ${item.gradedByDisplay || item.gradedBy || '—'}</p>
+              <p><strong class="text-ink">Thời điểm chấm:</strong> ${formatDateTime(item.gradedAt)}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderNotifications(notifications, unreadCount) {
+      if (notificationBadgeEl) {
+        const count = Number(unreadCount || 0);
+        notificationBadgeEl.textContent = count > 99 ? '99+' : String(count);
+        notificationBadgeEl.classList.toggle('hidden', count <= 0);
+      }
+
+      if (!notificationListEl) return;
+      if (!Array.isArray(notifications) || !notifications.length) {
+        notificationListEl.innerHTML = `<p class="rounded-xl bg-surface-low px-3 py-2 text-xs text-muted">Chưa có thông báo mới.</p>`;
+        return;
+      }
+
+      notificationListEl.innerHTML = notifications.map((item) => {
+        const unread = !Boolean(item.read);
+        return `
+          <article class="rounded-xl border ${unread ? 'border-emerald-200 bg-emerald-50' : 'border-line/60 bg-white'} px-3 py-2">
+            <p class="text-xs font-semibold ${unread ? 'text-emerald-800' : 'text-ink'}">${item.message || 'Thông báo cập nhật điểm mới'}</p>
+            <p class="mt-1 text-[11px] text-muted">${formatDateTime(item.createdAt)}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadStudentResultsFromSource(showStatus = false) {
+      if (!currentUsername || currentUsername === 'unknown') return;
+      if (showStatus) setResultStatus('Đang tải dữ liệu kết quả...');
+      try {
+        const res = await fetch(`${API_BASE}/api/student-exam-results?username=${encodeURIComponent(currentUsername)}`);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.error) {
+          throw new Error(json.error || 'Không tải được dữ liệu kết quả.');
+        }
+
+        studentResultState = {
+          results: Array.isArray(json.results)
+            ? json.results.filter((item) => Boolean(item && item.submitted))
+            : [],
+          notifications: Array.isArray(json.notifications) ? json.notifications : [],
+          unreadCount: Number(json.unreadCount || 0)
+        };
+
+        renderResultCards(studentResultState.results);
+        renderNotifications(studentResultState.notifications, studentResultState.unreadCount);
+        if (showStatus) {
+          setResultStatus(`Đã tải ${studentResultState.results.length} dòng kết quả.`);
+        }
+      } catch (error) {
+        if (showStatus) setResultStatus(error.message || 'Không tải được dữ liệu kết quả.', true);
+      }
+    }
+
+    async function markAllNotificationsAsRead() {
+      if (!currentUsername || currentUsername === 'unknown') return;
+      try {
+        const res = await fetch(`${API_BASE}/api/student-notifications/read`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: currentUsername, notificationIds: [] })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.error) {
+          throw new Error(json.error || 'Không thể cập nhật trạng thái thông báo.');
+        }
+        await loadStudentResultsFromSource(false);
+      } catch (_) {
+        // Keep existing state when API is temporarily unreachable.
+      }
+    }
+
+    function resolveGradeGroup(rawGrade) {
+      const gradeText = String(rawGrade || '').toLowerCase();
+      if (gradeText.includes('10')) return '10';
+      if (gradeText.includes('8')) return '8';
+      return '';
+    }
+
+    function applyGradeAccess() {
+      const gradeGroup = resolveGradeGroup(sessionStorage.getItem('studentExamGrade') || '');
+      allowedExamNos = null;
+
+      if (!gradeGroup) {
+        examElements.forEach((el) => {
+          el.classList.remove('hidden');
+        });
+        return;
+      }
+
+      allowedExamNos = gradeGroup === '8'
+        ? new Set(['1', '2', '3', 'backup8'])
+        : new Set(['4', '5', '6', 'backup10']);
+      examElements.forEach((el) => {
+        const targetGroup = el.dataset.gradeGroup;
+        const shouldShow = targetGroup === gradeGroup;
+        el.classList.toggle('hidden', !shouldShow);
+      });
+    }
+
+    applyGradeAccess();
+
+    async function refreshStudentProfileFromSource() {
+      if (!currentUsername || currentUsername === 'unknown') return;
+      try {
+        const res = await fetch(`${API_BASE}/api/student-profile?username=${encodeURIComponent(currentUsername)}`);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json?.profile) return;
+
+        const profile = json.profile;
+        const name = String(profile.fullName || currentUsername).trim() || currentUsername;
+        const school = String(profile.schoolName || '').trim();
+        const homeroomClass = String(profile.homeroomClass || '').trim();
+        const examGrade = String(profile.examGrade || '').trim();
+        const createdAt = String(profile.createdAt || '').trim();
+
+        sessionStorage.setItem('currentFullName', name);
+        sessionStorage.setItem('studentSchoolName', school);
+        sessionStorage.setItem('studentHomeroomClass', homeroomClass);
+        sessionStorage.setItem('studentExamGrade', examGrade);
+        sessionStorage.setItem('currentAccountStamp', createdAt);
+
+        navStudentNameEl.textContent = name || 'Học sinh';
+        welcomeTextEl.textContent = `Xin chào ${name}! • Lớp ${homeroomClass || 'Chưa cập nhật'} - ${school || 'Chưa cập nhật'}`;
+        applyGradeAccess();
+        applyExamAccessStyles();
+        applyCompletedExamStyles();
+      } catch (_) {
+        // Keep existing UI values if backend is temporarily unreachable.
+      }
+    }
+
+    refreshStudentProfileFromSource();
+
+    async function toggleResultPanel() {
+      if (!resultPanelEl) return;
+      const isHidden = resultPanelEl.classList.contains('hidden');
+      resultPanelEl.classList.toggle('hidden', !isHidden);
+      if (examListSectionEl) {
+        examListSectionEl.classList.toggle('hidden', isHidden);
+      }
+      if (navResultsBtn) {
+        navResultsBtn.classList.toggle('text-primary', isHidden);
+        navResultsBtn.classList.toggle('font-bold', isHidden);
+      }
+      if (isHidden) {
+        await loadStudentResultsFromSource(true);
+      }
+    }
+
+    if (navResultsBtn && resultPanelEl) {
+      navResultsBtn.addEventListener('click', toggleResultPanel);
+    }
+
+    if (resultShortcutBtn && resultPanelEl) {
+      resultShortcutBtn.addEventListener('click', toggleResultPanel);
+    }
+
+    if (closeResultsBtn && resultPanelEl) {
+      closeResultsBtn.addEventListener('click', toggleResultPanel);
+    }
+
+    if (refreshResultsBtn) {
+      refreshResultsBtn.addEventListener('click', () => loadStudentResultsFromSource(true));
+    }
+
+    if (notificationBtn && notificationPanelEl) {
+      notificationBtn.addEventListener('click', async (event) => {
+        event.stopPropagation();
+        const hidden = notificationPanelEl.classList.contains('hidden');
+        notificationPanelEl.classList.toggle('hidden', !hidden);
+        if (hidden) {
+          await loadStudentResultsFromSource(false);
+        }
+      });
+    }
+
+    if (markNotificationsReadBtn) {
+      markNotificationsReadBtn.addEventListener('click', async (event) => {
+        event.stopPropagation();
+        await markAllNotificationsAsRead();
+      });
+    }
+
+    if (notificationPanelEl) {
+      notificationPanelEl.addEventListener('click', (event) => {
+        event.stopPropagation();
+      });
+    }
+
+    document.addEventListener('click', () => {
+      if (notificationPanelEl) {
+        notificationPanelEl.classList.add('hidden');
+      }
+    });
+
+    loadStudentResultsFromSource(false);
+    setInterval(() => {
+      loadStudentResultsFromSource(false);
+    }, 30000);
+
+    function getCompletionState() {
+      try {
+        const raw = localStorage.getItem(completionStorageKey);
+        return raw ? JSON.parse(raw) : {};
+      } catch (error) {
+        return {};
+      }
+    }
+
+    function applyCompletedExamStyles() {
+      const completionState = getCompletionState();
+      document.querySelectorAll('.exam-btn').forEach((btn) => {
+        if (btn.dataset.locked === 'true') {
+          return;
+        }
+        const examNo = btn.dataset.exam;
+        if (!completionState || completionState[examNo] !== true) {
+          return;
+        }
+
+        const badge = btn.querySelector('span.rounded-full');
+        if (badge) {
+          badge.textContent = 'Đã hoàn thành';
+          badge.classList.remove('bg-secondary-soft/20', 'text-secondary', 'bg-surface-low', 'text-outline');
+          badge.classList.add('bg-red-100', 'text-red-700');
+        }
+
+        btn.classList.remove('ring-line/60', 'hover:ring-secondary/35');
+        btn.classList.add('ring-red-300/80', 'hover:ring-red-400/80');
+      });
+    }
+
+    loadExamAccessFromSource();
+
+    const examPageMap = {
+      '1': 'Deso1.html',
+      '2': 'Deso2.html',
+      '3': 'Deso3.html',
+      '4': 'Deso4.html',
+      '5': 'Deso5.html',
+      '6': 'Deso6.html'
+    };
+
+    examButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const examNo = btn.dataset.exam;
+        if (btn.dataset.locked === 'true') {
+          statusEl.classList.remove('text-red-600');
+          statusEl.classList.add('text-primary');
+          statusEl.textContent = (examNo === 'backup8' || examNo === 'backup10')
+            ? 'Đề dự phòng hiện đang khóa.'
+            : `Đề số ${examNo} hiện đang khóa.`;
+          return;
+        }
+        if (allowedExamNos && !allowedExamNos.has(examNo)) {
+          statusEl.classList.remove('text-red-600');
+          statusEl.classList.add('text-primary');
+          statusEl.textContent = 'Bạn chỉ có quyền truy cập đề của khối lớp đã chọn';
+          return;
+        }
+        const completionState = getCompletionState();
+        if (completionState && completionState[examNo] === true) {
+          statusEl.classList.remove('text-primary');
+          statusEl.classList.add('text-red-600');
+          statusEl.textContent = 'Bạn đã hoàn thành bài kiểm tra';
+          return;
+        }
+        statusEl.classList.remove('text-red-600');
+        statusEl.classList.add('text-primary');
+        const targetPage = examPageMap[examNo];
+        if (targetPage) {
+          sessionStorage.setItem(`exam${examNo}EntryTime`, String(Date.now()));
+          window.location.href = targetPage;
+        } else {
+          statusEl.textContent = (examNo === 'backup8' || examNo === 'backup10')
+            ? 'Đề dự phòng đã mở nhưng chưa có nội dung riêng.'
+            : `Đề số ${examNo} đang được phát triển.`;
+        }
+      });
+    });
+
+    const chatbox = document.getElementById('chatbox');
+    const chatToggleBtn = document.getElementById('chatToggleBtn');
+    const chatCloseBtn = document.getElementById('chatCloseBtn');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    const chatHistory = [];
+
+    function appendMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = role === 'user'
+        ? 'justify-self-end max-w-[88%] rounded-2xl rounded-tr-md bg-emerald-100 px-4 py-3 text-sm leading-6 text-ink ring-1 ring-emerald-200'
+        : 'max-w-[88%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-sm leading-6 text-ink ring-1 ring-line/60';
+      div.textContent = text;
+      chatMessages.appendChild(div);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return div;
+    }
+
+    async function sendChatMessage(text, history) {
+      const res = await fetch(`${API_BASE}/api/chat-gemini`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, username: currentUsername, exam_id: currentExamId, history })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(json.error || 'Không nhận được phản hồi từ MathLab AI.');
+      }
+      return json.reply || '';
+    }
+
+    chatToggleBtn.addEventListener('click', () => {
+      chatbox.classList.toggle('hidden');
+      if (!chatbox.classList.contains('hidden')) {
+        chatInput.focus();
+      }
+    });
+
+    chatCloseBtn.addEventListener('click', () => {
+      chatbox.classList.add('hidden');
+    });
+
+    chatForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+
+      appendMessage('user', text);
+      chatInput.value = '';
+      chatInput.focus();
+      chatSendBtn.disabled = true;
+      const historyForApi = chatHistory.slice(-20);
+      const typingNode = appendMessage('bot', 'AI đang suy nghĩ...');
+      let dotCount = 0;
+      const typingTimer = setInterval(() => {
+        dotCount = (dotCount + 1) % 4;
+        typingNode.textContent = `AI đang suy nghĩ${'.'.repeat(dotCount)}`;
+      }, 350);
+
+      try {
+        const reply = await sendChatMessage(text, historyForApi);
+        clearInterval(typingTimer);
+        typingNode.textContent = reply || 'Không có nội dung trả lời.';
+        chatHistory.push({ role: 'user', text });
+        chatHistory.push({ role: 'bot', text: typingNode.textContent });
+      } catch (error) {
+        clearInterval(typingTimer);
+        typingNode.textContent = error.message || 'Đã có lỗi khi gọi MathLab AI.';
+      } finally {
+        chatSendBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+

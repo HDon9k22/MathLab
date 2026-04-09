@@ -1,0 +1,722 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xem Bài Nộp Học Sinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --surface: rgba(255, 255, 255, 0.92);
+      --ink: #191c1e;
+      --muted: #5f6472;
+      --line: #d9deea;
+      --primary: #003fb1;
+      --primary-strong: #1a56db;
+      --secondary: #006d36;
+      --shadow: 0 20px 40px rgba(25, 28, 30, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(109, 254, 156, 0.12) 0%, transparent 28%),
+        radial-gradient(circle at 90% 2%, rgba(26, 86, 219, 0.1) 0%, transparent 24%),
+        linear-gradient(180deg, #f7f9fb 0%, #eef2f6 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero {
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-tools {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .account-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #eef3ff, #f4fffb);
+      box-shadow: 0 8px 18px rgba(26, 86, 219, 0.12);
+    }
+
+    .account-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--secondary), #22c55e);
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+    }
+
+    .account-label,
+    .account-name {
+      font-size: .88rem;
+      font-weight: 700;
+    }
+
+    .account-label { color: var(--muted); }
+    .account-name { color: var(--primary); }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font: inherit;
+    }
+
+    #backBtn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      box-shadow: 0 8px 18px rgba(26, 86, 219, 0.18);
+    }
+
+    #logoutBtn {
+      background: linear-gradient(135deg, #0a9396, #005f73);
+      box-shadow: 0 8px 18px rgba(10, 147, 150, 0.2);
+    }
+
+    #reloadBtn {
+      background: linear-gradient(135deg, var(--secondary), #0a7d42);
+      box-shadow: 0 8px 18px rgba(10, 125, 66, 0.2);
+    }
+
+    .content {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .score-editor {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .score-editor-title {
+      margin: 0;
+      font-size: .95rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .score-editor-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .score-input {
+      width: 110px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    #saveScoreBtn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      box-shadow: 0 8px 18px rgba(26, 86, 219, 0.2);
+    }
+
+    #saveScoreBtn:disabled {
+      opacity: .7;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .score-note {
+      color: var(--muted);
+      font-size: .86rem;
+      line-height: 1.45;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: .9rem;
+      min-height: 20px;
+    }
+
+    .warning-box {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: .92rem;
+      line-height: 1.55;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .summary-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 10px 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .summary-item label {
+      font-size: .78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .02em;
+      font-weight: 700;
+    }
+
+    .summary-item div {
+      font-size: .92rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: auto;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 900px;
+      font-size: .88rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #ecf0f4;
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    th {
+      background: #f3f6fb;
+      font-size: .82rem;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .type-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: .75rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .type-timing { background: #fff7cc; color: #995f00; border-color: #f2d264; }
+    .type-answer_text { background: #e8f2ff; color: #1f3b8f; border-color: #b8cdf8; }
+    .type-upload_file { background: #ecfdf3; color: #0d6e3b; border-color: #b8f0cd; }
+    .type-chat_history { background: #f3f4f6; color: #4b5563; border-color: #d1d5db; }
+    .type-other { background: #f1f5f9; color: #334155; border-color: #dbe4ef; }
+
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: .8rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #1f3b8f;
+      border: 1px solid #b8cdf8;
+      background: linear-gradient(135deg, #edf3ff, #f5f9ff);
+    }
+
+    .timing-list,
+    .answer-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .timing-card,
+    .answer-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      padding: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .timing-head,
+    .answer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    pre {
+      margin: 0;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      overflow: auto;
+      font-size: .82rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media (max-width: 900px) {
+      .hero-head { flex-direction: column; align-items: stretch; }
+      .hero-tools { justify-content: space-between; }
+      .score-editor-row { align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="panel hero">
+      <div class="hero-head">
+        <h1>Xem Bài Nộp Học Sinh</h1>
+        <div class="hero-tools">
+          <div class="account-badge" aria-live="polite">
+            <span class="account-dot" aria-hidden="true"></span>
+            <span class="account-label">Tài khoản đăng nhập</span>
+            <span id="teacherAccountText" class="account-name">Đang tải...</span>
+          </div>
+          <button id="backBtn" type="button">Về Quản Lý Điểm</button>
+          <button id="logoutBtn" type="button">Đăng xuất</button>
+        </div>
+      </div>
+      <p>Trang này hiển thị chi tiết bài nộp: các tệp đã lưu, dữ liệu timing và nội dung file trả lời dạng text.</p>
+    </section>
+
+    <section class="panel content">
+      <div class="hero-tools" style="justify-content: space-between;">
+        <h3 class="section-title">Chi tiết bài nộp</h3>
+        <button id="reloadBtn" type="button">Tải lại chi tiết</button>
+      </div>
+      <div id="status" class="status">Đang chờ tải dữ liệu chi tiết.</div>
+      <div id="accessWarning" class="warning-box" hidden></div>
+
+      <div class="score-editor">
+        <h3 class="score-editor-title">Nhập và lưu điểm tại trang xem bài nộp</h3>
+        <div class="score-editor-row">
+          <input id="detailScoreInput" class="score-input" type="number" min="0" max="10" step="0.1" placeholder="0-10" />
+          <button id="saveScoreBtn" type="button">Lưu điểm</button>
+          <div id="detailScoreMeta" class="score-note">Chưa có điểm đã lưu cho bài này.</div>
+        </div>
+      </div>
+
+      <div id="summaryGrid" class="summary-grid"></div>
+
+      <h3 class="section-title">Danh sách tệp đã lưu</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Loại</th>
+              <th>Tên tệp</th>
+              <th>Kích thước</th>
+              <th>Cập nhật</th>
+              <th>Tải về</th>
+            </tr>
+          </thead>
+          <tbody id="fileBody">
+            <tr><td colspan="5">Chưa có tệp nào.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-title">Dữ liệu timing</h3>
+      <div id="timingList" class="timing-list"></div>
+
+      <h3 class="section-title">Feedback của học sinh:</h3>
+      <div id="answerList" class="answer-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const API_BASE = window.API_BASE_URL || "http://127.0.0.1:5000";
+    const currentUsername = String(sessionStorage.getItem("currentUsername") || "").trim();
+    const currentRole = String(sessionStorage.getItem("currentRole") || "").trim().toLowerCase();
+    const currentFullName = String(sessionStorage.getItem("currentFullName") || "").trim();
+
+    const teacherAccountText = document.getElementById("teacherAccountText");
+    const statusEl = document.getElementById("status");
+    const accessWarningEl = document.getElementById("accessWarning");
+    const summaryGridEl = document.getElementById("summaryGrid");
+    const detailScoreInputEl = document.getElementById("detailScoreInput");
+    const saveScoreBtnEl = document.getElementById("saveScoreBtn");
+    const detailScoreMetaEl = document.getElementById("detailScoreMeta");
+    const fileBodyEl = document.getElementById("fileBody");
+    const timingListEl = document.getElementById("timingList");
+    const answerListEl = document.getElementById("answerList");
+    const backBtn = document.getElementById("backBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const reloadBtn = document.getElementById("reloadBtn");
+    let latestSummary = {};
+    let latestFilesCount = 0;
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function setStatus(text, isError = false) {
+      statusEl.textContent = text;
+      statusEl.style.color = isError ? "#b91c1c" : "var(--muted)";
+    }
+
+    function formatDateTime(value) {
+      const text = String(value || "").trim();
+      if (!text) return "—";
+      const date = new Date(text);
+      if (Number.isNaN(date.getTime())) return text;
+      return date.toLocaleString("vi-VN", { hour12: false });
+    }
+
+    function formatBytes(value) {
+      const bytes = Number(value || 0);
+      if (!Number.isFinite(bytes) || bytes <= 0) return "0 B";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function typeLabel(type) {
+      switch (String(type || "")) {
+        case "timing": return "Timing";
+        case "answer_text": return "Bài làm text";
+        case "upload_file": return "Tệp tải lên";
+        case "chat_history": return "Lịch sử chat";
+        default: return "Khác";
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const teacherUsername = String(params.get("teacherUsername") || currentUsername).trim();
+    const targetUsername = String(params.get("username") || "").trim();
+    const targetExamId = String(params.get("examId") || "").trim();
+
+    const accountDisplay = currentFullName || currentUsername || "Chưa xác định";
+    teacherAccountText.textContent = accountDisplay;
+    teacherAccountText.title = currentUsername ? `${accountDisplay} (@${currentUsername})` : accountDisplay;
+
+    function renderSummary(summary, filesCount) {
+      const rows = [
+        ["Học sinh", summary.fullName || summary.username || "—"],
+        ["Tên đăng nhập", summary.username ? `@${summary.username}` : "—"],
+        ["Trường", summary.schoolName || "—"],
+        ["Lớp sinh hoạt", summary.homeroomClass || "—"],
+        ["Lớp kiểm tra", summary.examGrade || "—"],
+        ["Mã đề", summary.examId || "—"],
+        ["Nộp lúc", formatDateTime(summary.submittedAt || "")],
+        ["Điểm hiện tại", summary.score === null || typeof summary.score === "undefined" ? "Chưa có điểm" : String(summary.score)],
+        ["Số tệp", String(filesCount)]
+      ];
+
+      summaryGridEl.innerHTML = rows.map(([label, value]) => `
+        <div class="summary-item">
+          <label>${escapeHtml(label)}</label>
+          <div>${escapeHtml(value)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderScoreMeta(summary) {
+      if (!detailScoreInputEl || !detailScoreMetaEl) return;
+      const hasScore = !(summary.score === null || typeof summary.score === "undefined" || summary.score === "");
+      detailScoreInputEl.value = hasScore ? String(summary.score) : "";
+      if (!hasScore) {
+        detailScoreMetaEl.textContent = "Chưa có điểm đã lưu cho bài này.";
+        return;
+      }
+      const gradedBy = String(summary.gradedBy || "Giáo viên");
+      const gradedAt = formatDateTime(summary.gradedAt || "");
+      detailScoreMetaEl.textContent = `Đã lưu điểm bởi ${gradedBy} lúc ${gradedAt}.`;
+    }
+
+    async function saveScoreFromDetail() {
+      if (!detailScoreInputEl || !saveScoreBtnEl) return;
+      const rawScore = String(detailScoreInputEl.value || "").trim();
+      if (!rawScore) {
+        setStatus("Vui lòng nhập điểm trước khi lưu.", true);
+        detailScoreInputEl.focus();
+        return;
+      }
+      const scoreNumber = Number(rawScore);
+      if (!Number.isFinite(scoreNumber) || scoreNumber < 0 || scoreNumber > 10) {
+        setStatus("Điểm chỉ được trong khoảng 0 đến 10.", true);
+        detailScoreInputEl.focus();
+        return;
+      }
+
+      saveScoreBtnEl.disabled = true;
+      detailScoreInputEl.disabled = true;
+      setStatus(`Đang lưu điểm cho @${targetUsername} - đề ${targetExamId}...`);
+      try {
+        const res = await fetch(`${API_BASE}/api/exam-scores`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            teacherUsername,
+            username: targetUsername,
+            examId: targetExamId,
+            score: Number(scoreNumber.toFixed(2))
+          })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.error) {
+          throw new Error(json.error || "Không lưu được điểm.");
+        }
+
+        const entry = json.scoreEntry || {};
+        latestSummary.score = typeof entry.score === "number" ? entry.score : Number(scoreNumber.toFixed(2));
+        latestSummary.gradedBy = String(entry.updatedBy || teacherUsername || "Giáo viên");
+        latestSummary.gradedAt = String(entry.updatedAt || new Date().toISOString());
+        renderScoreMeta(latestSummary);
+        renderSummary(latestSummary, latestFilesCount);
+        setStatus(
+          json.notificationPushed
+            ? `Đã lưu điểm và gửi thông báo cho học sinh @${targetUsername}.`
+            : `Đã lưu điểm cho học sinh @${targetUsername}.`
+        );
+      } catch (error) {
+        setStatus(error.message || "Không lưu được điểm.", true);
+      } finally {
+        saveScoreBtnEl.disabled = false;
+        detailScoreInputEl.disabled = false;
+      }
+    }
+
+    function renderFiles(files) {
+      if (!Array.isArray(files) || !files.length) {
+        fileBodyEl.innerHTML = `<tr><td colspan="5">Chưa có tệp nào trong bài nộp này.</td></tr>`;
+        return;
+      }
+
+      fileBodyEl.innerHTML = files.map((file) => {
+        const href = `${API_BASE}/api/exam-submission-file?` + new URLSearchParams({
+          teacherUsername,
+          username: targetUsername,
+          examId: targetExamId,
+          file: String(file.relativePath || "")
+        }).toString();
+        const type = String(file.type || "other");
+        return `
+          <tr>
+            <td><span class="type-badge type-${escapeHtml(type)}">${escapeHtml(typeLabel(type))}</span></td>
+            <td><strong>${escapeHtml(file.name || "")}</strong><br><small>${escapeHtml(file.relativePath || "")}</small></td>
+            <td>${escapeHtml(formatBytes(file.sizeBytes || 0))}</td>
+            <td>${escapeHtml(formatDateTime(file.modifiedAt || ""))}</td>
+            <td><a class="download-link" href="${href}" target="_blank" rel="noopener">Tải về</a></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderTimings(timings) {
+      if (!Array.isArray(timings) || !timings.length) {
+        timingListEl.innerHTML = `<div class="summary-item">Chưa có dữ liệu timing trong bài nộp này.</div>`;
+        return;
+      }
+
+      timingListEl.innerHTML = timings.map((item) => {
+        const hasError = Boolean(item.parseError);
+        const payload = hasError
+          ? `Lỗi đọc file timing: ${item.parseError}`
+          : JSON.stringify(item.data || {}, null, 2);
+        return `
+          <article class="timing-card">
+            <div class="timing-head">
+              <strong>${escapeHtml(item.name || "timing")}</strong>
+              <span>${escapeHtml(formatDateTime(item.modifiedAt || ""))}</span>
+            </div>
+            <pre>${escapeHtml(payload)}</pre>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAnswers(answers) {
+      if (!Array.isArray(answers) || !answers.length) {
+        answerListEl.innerHTML = `<div class="summary-item">Chưa có file trả lời dạng text.</div>`;
+        return;
+      }
+
+      answerListEl.innerHTML = answers.map((item) => {
+        const content = item.readError ? `Lỗi đọc file: ${item.readError}` : String(item.content || "");
+        const suffix = item.isTruncated ? "\n\n[Đã rút gọn nội dung dài...]" : "";
+        return `
+          <article class="answer-card">
+            <div class="answer-head">
+              <strong>${escapeHtml(item.name || "answer")}</strong>
+              <span>${escapeHtml(formatDateTime(item.modifiedAt || ""))}</span>
+            </div>
+            <pre>${escapeHtml(content + suffix)}</pre>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadDetail(showLoading = true) {
+      if (currentRole !== "teacher" || !teacherUsername) {
+        accessWarningEl.hidden = false;
+        accessWarningEl.textContent = "Chỉ tài khoản giáo viên mới có quyền xem chi tiết bài nộp.";
+        setStatus("Tài khoản hiện tại không có quyền truy cập.", true);
+        return;
+      }
+
+      if (!targetUsername || !targetExamId) {
+        setStatus("Thiếu thông tin username hoặc examId để tải chi tiết bài nộp.", true);
+        return;
+      }
+
+      if (showLoading) setStatus("Đang tải chi tiết bài nộp...");
+      reloadBtn.disabled = true;
+      try {
+        const url = `${API_BASE}/api/exam-submission-detail?` + new URLSearchParams({
+          teacherUsername,
+          username: targetUsername,
+          examId: targetExamId
+        }).toString();
+        const res = await fetch(url);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.error) {
+          throw new Error(json.error || "Không tải được chi tiết bài nộp.");
+        }
+
+        const summary = json.summary || {};
+        const files = Array.isArray(json.files) ? json.files : [];
+        const timings = Array.isArray(json.timings) ? json.timings : [];
+        const answers = Array.isArray(json.answers) ? json.answers : [];
+
+        latestSummary = { ...summary };
+        latestFilesCount = files.length;
+        renderSummary(summary, files.length);
+        renderScoreMeta(summary);
+        renderFiles(files);
+        renderTimings(timings);
+        renderAnswers(answers);
+        setStatus(`Đã tải chi tiết bài nộp của @${targetUsername} - đề ${targetExamId}.`);
+      } catch (error) {
+        setStatus(error.message || "Không tải được chi tiết bài nộp.", true);
+      } finally {
+        reloadBtn.disabled = false;
+      }
+    }
+
+    reloadBtn.addEventListener("click", () => loadDetail(true));
+    if (saveScoreBtnEl) {
+      saveScoreBtnEl.addEventListener("click", () => {
+        saveScoreFromDetail();
+      });
+    }
+    if (detailScoreInputEl) {
+      detailScoreInputEl.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter") return;
+        event.preventDefault();
+        saveScoreFromDetail();
+      });
+    }
+    backBtn.addEventListener("click", () => {
+      window.location.href = "quanlydiemHS.html";
+    });
+    logoutBtn.addEventListener("click", () => {
+      window.location.href = "index0.html";
+    });
+
+    loadDetail(true);
+  </script>
+</body>
+</html>
+

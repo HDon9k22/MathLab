@@ -1,0 +1,14 @@
+{
+  "access": {
+    "1": true,
+    "2": true,
+    "3": false,
+    "backup8": false,
+    "4": true,
+    "5": true,
+    "6": false,
+    "backup10": false
+  },
+  "updatedAt": "2026-04-09T06:48:39Z",
+  "updatedBy": "huudong1201"
+}

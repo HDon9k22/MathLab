@@ -1,0 +1,2 @@
+cd "d:\Tài liệu\Tài liệu học tập\NCKH (GV+AI_2025)\Code"
+>> .\.venv\Scripts\python.exe app.py

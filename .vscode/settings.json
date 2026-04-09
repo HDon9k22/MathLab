@@ -1,0 +1,13 @@
+﻿{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  "code-runner.executorMap": {
+    "python": "\"${workspaceFolder}\\.venv\\Scripts\\python.exe\" -u"
+  },
+  "code-runner.runInTerminal": true,
+  "liveServer.settings.ignoreFiles": [
+    "**/submissions/**",
+    "**/chat_histories/**",
+    "**/chat_history.txt",
+    "**/submissions.log"
+  ]
+}
